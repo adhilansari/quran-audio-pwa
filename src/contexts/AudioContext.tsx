@@ -74,6 +74,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const repeatModeRef = useRef<RepeatMode>('off');
   const currentSurahRef = useRef<Surah | null>(null);
   const autoPlayNextRef = useRef<boolean>(true);
+  const pendingSeekTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     sleepTimerMinutesRef.current = sleepTimerMinutes;
@@ -95,6 +96,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     const audio = new Audio();
     audio.preload = 'metadata';
+    audio.crossOrigin = 'anonymous';
     audioRef.current = audio;
 
     const onTimeUpdate = () => {
@@ -126,6 +128,13 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setDuration(audio.duration || 0);
       setIsLoading(false);
       setErrorMessage(null);
+
+      // Seek to pending start position once metadata has loaded cleanly
+      if (pendingSeekTimeRef.current !== null && pendingSeekTimeRef.current > 0) {
+        audio.currentTime = pendingSeekTimeRef.current;
+        pendingSeekTimeRef.current = null;
+      }
+
       updateMediaSessionPosition();
     };
 
@@ -347,7 +356,23 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       // Check audio URL
       const url = downloadManager.getAudioUrl(surah);
-      audioRef.current.src = url;
+
+      // Check if audio is already downloaded in CacheStorage to play locally as a Blob
+      let activeSrc = url;
+      try {
+        if (typeof caches !== 'undefined') {
+          const cache = await caches.open(APP_CONFIG.cacheNames.audio);
+          const matched = await cache.match(url);
+          if (matched) {
+            const blob = await matched.blob();
+            activeSrc = URL.createObjectURL(blob);
+          }
+        }
+      } catch (cacheErr) {
+        // fallback to remote URL
+      }
+
+      audioRef.current.src = activeSrc;
       audioRef.current.playbackRate = playbackSpeed;
 
       // Resume position from history if no explicit start time given
@@ -360,10 +385,19 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
 
       if (startPos && startPos > 0) {
-        audioRef.current.currentTime = startPos;
+        pendingSeekTimeRef.current = startPos;
+        if (audioRef.current.readyState >= 1) {
+          audioRef.current.currentTime = startPos;
+        }
+      } else {
+        pendingSeekTimeRef.current = null;
       }
     } else if (startTime !== undefined) {
-      audioRef.current.currentTime = startTime;
+      if (audioRef.current.readyState >= 1) {
+        audioRef.current.currentTime = startTime;
+      } else {
+        pendingSeekTimeRef.current = startTime;
+      }
     }
 
     try {
@@ -374,9 +408,12 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsLoading(false);
       setIsPlaying(false);
       if (!navigator.onLine) {
-        setErrorMessage('Cannot stream audio while offline. Download this Surah to listen offline.');
+        setErrorMessage('ഓഫ്‌ലൈനാണ്. ഈ സൂറത്ത് കേൾക്കാൻ ആദ്യം ഡൗൺലോഡ് ചെയ്യുക (You are offline).');
+      } else if (err.name === 'NotAllowedError') {
+        // Autoplay blocked by user gesture policy
+        setErrorMessage(null);
       } else {
-        setErrorMessage(err.message || 'Could not start audio playback.');
+        setErrorMessage('ഓഡിയോ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. നെറ്റ്‌വർക്ക് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.');
       }
     }
   };

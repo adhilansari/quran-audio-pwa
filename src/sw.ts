@@ -40,96 +40,65 @@ registerRoute(
  * Required for iOS Safari and mobile Chrome audio seeking when offline.
  */
 async function handleAudioRequest(request: Request): Promise<Response> {
-  const audioCache = await caches.open('quran-audio-v1');
-  
-  // Normalize URL to match cache key without headers
   const url = request.url;
-  
-  // Match cached response
-  const cachedResponse = await audioCache.match(url);
 
-  if (cachedResponse) {
-    const rangeHeader = request.headers.get('range');
-
-    // If client requested a partial range (e.g. bytes=0- or bytes=1048576-)
-    if (rangeHeader) {
-      try {
-        const arrayBuffer = await cachedResponse.arrayBuffer();
-        const total = arrayBuffer.byteLength;
-
-        // Parse range: "bytes=start-end"
-        const matches = rangeHeader.match(/bytes=(\d*)-(\d*)/);
-        if (matches) {
-          const rawStart = matches[1];
-          const rawEnd = matches[2];
-
-          let start = rawStart ? parseInt(rawStart, 10) : 0;
-          let end = rawEnd ? parseInt(rawEnd, 10) : total - 1;
-
-          if (isNaN(start)) start = 0;
-          if (isNaN(end) || end >= total) end = total - 1;
-
-          // Sliced buffer for partial response
-          const slicedBuffer = arrayBuffer.slice(start, end + 1);
-
-          return new Response(slicedBuffer, {
-            status: 206,
-            statusText: 'Partial Content',
-            headers: {
-              'Content-Type': cachedResponse.headers.get('content-type') || 'audio/mpeg',
-              'Content-Range': `bytes ${start}-${end}/${total}`,
-              'Content-Length': String(slicedBuffer.byteLength),
-              'Accept-Ranges': 'bytes',
-              'Cache-Control': 'public, max-age=31536000, immutable'
-            }
-          });
-        }
-      } catch (err) {
-        console.error('[SW] Range slicing failed, returning full cached response:', err);
-      }
-    }
-
-    // Return full response if no Range header or fallback
-    return cachedResponse.clone();
-  }
-
-  // Not in cache: Attempt network fetch if online
   try {
-    const networkResponse = await fetch(request);
+    const audioCache = await caches.open('quran-audio-v1');
+    const cachedResponse = await audioCache.match(url);
 
-    // Auto-cache streamed audio (Surahs and Ayahs) so once heard, it NEVER needs network fetch again!
-    if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
-      const cacheCopy = networkResponse.clone();
-      audioCache.put(url, cacheCopy).catch(err => {
-        console.warn('[SW] Auto-caching audio failed:', err);
-      });
-    } else if (networkResponse && networkResponse.status === 206) {
-      // If server returned partial content (206) due to Range header, background-fetch full audio
-      // without Range header to permanently cache the complete file in CacheStorage
-      fetch(url)
-        .then(fullRes => {
-          if (fullRes.status === 200) {
-            return audioCache.put(url, fullRes);
+    if (cachedResponse) {
+      const rangeHeader = request.headers.get('range');
+
+      // If client requested a partial range (e.g. bytes=0- or bytes=1048576-)
+      if (rangeHeader) {
+        try {
+          const arrayBuffer = await cachedResponse.arrayBuffer();
+          const total = arrayBuffer.byteLength;
+
+          // Parse range: "bytes=start-end"
+          const matches = rangeHeader.match(/bytes=(\d*)-(\d*)/);
+          if (matches) {
+            const rawStart = matches[1];
+            const rawEnd = matches[2];
+
+            let start = rawStart ? parseInt(rawStart, 10) : 0;
+            let end = rawEnd ? parseInt(rawEnd, 10) : total - 1;
+
+            if (isNaN(start)) start = 0;
+            if (isNaN(end) || end >= total) end = total - 1;
+
+            // Sliced buffer for partial response
+            const slicedBuffer = arrayBuffer.slice(start, end + 1);
+
+            return new Response(slicedBuffer, {
+              status: 206,
+              statusText: 'Partial Content',
+              headers: {
+                'Content-Type': cachedResponse.headers.get('content-type') || 'audio/mpeg',
+                'Content-Range': `bytes ${start}-${end}/${total}`,
+                'Content-Length': String(slicedBuffer.byteLength),
+                'Accept-Ranges': 'bytes',
+                'Access-Control-Allow-Origin': '*',
+                'Cache-Control': 'public, max-age=31536000, immutable'
+              }
+            });
           }
-        })
-        .catch(() => {});
-    }
-
-    return networkResponse;
-  } catch (err) {
-    // Offline and not cached
-    return new Response(
-      JSON.stringify({
-        error: 'Offline',
-        message: 'This audio is not yet cached or downloaded for offline listening. Connect to the internet once to play and auto-cache it.'
-      }),
-      {
-        status: 503,
-        statusText: 'Service Unavailable (Offline)',
-        headers: { 'Content-Type': 'application/json' }
+        } catch (err) {
+          console.warn('[SW] Range slicing failed, returning full cached response:', err);
+        }
       }
-    );
+
+      // Return full response if no Range header or fallback
+      return cachedResponse.clone();
+    }
+  } catch (cacheErr) {
+    console.warn('[SW] Cache check error:', cacheErr);
   }
+
+  // Not in cache: stream natively over network.
+  // Never synthesize 503 or application/json for an audio element,
+  // which causes "The element has no supported sources".
+  return fetch(request);
 }
 
 // 5. Intercept audio requests (Cloudflare R2, EveryAyah, IslamicNetwork, local mp3s, or any audio file)
