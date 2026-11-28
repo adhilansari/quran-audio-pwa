@@ -57,6 +57,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
 
   const [ayahs, setAyahs] = useState<Ayah[]>([]);
   const [loading, setLoading] = useState(true);
+  const [retryTrigger, setRetryTrigger] = useState(0);
   const [bookmarkedMap, setBookmarkedMap] = useState<Record<number, boolean>>({});
   const [copiedAyah, setCopiedAyah] = useState<number | null>(null);
   const [shareTargetAyah, setShareTargetAyah] = useState<Ayah | null>(null);
@@ -281,7 +282,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, [surah.id, initialAyahNumber]);
+  }, [surah.id, initialAyahNumber, retryTrigger]);
 
   // Jump to initial ayah if passed from Reading History
   useEffect(() => {
@@ -707,19 +708,32 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             ))}
           </div>
         ) : ayahs.length === 0 ? (
-          <div className="text-center py-12 bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 p-6">
-            <p className="text-sm font-medium text-stone-600 dark:text-stone-300 mb-2">
-              Translation text could not be loaded while offline.
+          <div className="text-center py-12 bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 p-6 shadow-sm">
+            <p className="text-sm font-medium text-stone-700 dark:text-stone-300 mb-2">
+              {settings.language === 'ml'
+                ? 'വിവർത്തന വിവരങ്ങൾ ലഭ്യമല്ല അല്ലെങ്കിൽ ഡൗൺലോഡ് പൂർത്തിയായിട്ടില്ല.'
+                : 'Translation text could not be loaded while offline.'}
             </p>
-            <p className="text-xs text-stone-500 dark:text-stone-400 mb-4">
-              Connect to the internet once to cache all verses of Surah {surah.number} permanently.
+            <p className="text-xs text-stone-500 dark:text-stone-400 mb-5 max-w-sm mx-auto">
+              {settings.language === 'ml'
+                ? 'ഇന്റർനെറ്റ് കണക്റ്റ് ചെയ്ത് ഒരിക്കൽ ലോഡ് ചെയ്താൽ പിന്നീട് ഓഫ്‌ലൈനായി ലഭ്യമാകും.'
+                : `Connect to the internet once to cache all verses of Surah ${surah.number} permanently.`}
             </p>
-            <button
-              onClick={() => playSurah(surah)}
-              className="px-4 py-2 rounded-xl bg-emerald-800 text-amber-300 font-bold text-xs"
-            >
-              Play Surah Audio
-            </button>
+            <div className="flex items-center justify-center gap-3">
+              <button
+                onClick={() => setRetryTrigger(prev => prev + 1)}
+                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                {settings.language === 'ml' ? 'വീണ്ടും ശ്രമിക്കുക' : 'Retry'}
+              </button>
+              <button
+                onClick={() => playSurah(surah)}
+                className="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-bold text-xs transition-colors"
+              >
+                {settings.language === 'ml' ? 'സൂറത്ത് ഓഡിയോ കേൾക്കുക' : 'Play Surah Audio'}
+              </button>
+            </div>
           </div>
         ) : (
           <>

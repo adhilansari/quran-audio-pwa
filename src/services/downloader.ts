@@ -80,6 +80,24 @@ class DownloadManager {
       return;
     }
 
+    // If already fully downloaded and cached, do not download again!
+    const alreadyDownloaded = await this.isDownloaded(surah);
+    if (alreadyDownloaded) {
+      let task: DownloadTask = {
+        surahId: surah.id,
+        audioFile: surah.audioFile,
+        audioUrl,
+        fileSizeBytes: surah.fileSizeBytes,
+        downloadedBytes: surah.fileSizeBytes,
+        progress: 100,
+        status: 'completed',
+        updatedAt: Date.now()
+      };
+      await saveDownload(task);
+      this.notify(task);
+      return;
+    }
+
     const controller = new AbortController();
     this.activeControllers.set(surah.id, controller);
 

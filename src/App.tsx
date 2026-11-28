@@ -8,7 +8,8 @@ import { FullPlayer } from '@/components/FullPlayer';
 import { useAudio } from '@/contexts/AudioContext';
 import { downloadManager } from '@/services/downloader';
 import { preloadPopularSurahs } from '@/services/translationService';
-import { AlertCircle, X, Loader2 } from 'lucide-react';
+import { useSettings } from '@/contexts/SettingsContext';
+import { AlertCircle, X, Loader2, DownloadCloud } from 'lucide-react';
 
 // Code-split / lazy load all views for optimal initial bundle & fast TTI
 const HomeView = lazy(() => import('@/views/HomeView').then(m => ({ default: m.HomeView })));
@@ -28,10 +29,29 @@ const PageLoader = () => (
 export const App: React.FC = () => {
   const surahs = surahsData as Surah[];
   const { currentSurah, errorMessage, clearError, nextSurah, playSurah } = useAudio();
+  const { settings, isStandalone, isInstallable, isIOS, promptInstall } = useSettings();
 
   const [currentTab, setCurrentTab] = useState<NavTab>('home');
   const [readerTarget, setReaderTarget] = useState<{ surah: Surah; initialAyah?: number } | null>(null);
   const [activeDownloadsCount, setActiveDownloadsCount] = useState(0);
+  const [showInstallBanner, setShowInstallBanner] = useState(false);
+
+  // Check one-time install banner visibility (only for users who haven't installed)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const dismissed = localStorage.getItem('quran_pwa_install_dismissed') === 'true';
+      if (!dismissed && !isStandalone) {
+        setShowInstallBanner(true);
+      }
+    }
+  }, [isStandalone]);
+
+  const handleDismissInstall = () => {
+    setShowInstallBanner(false);
+    try {
+      localStorage.setItem('quran_pwa_install_dismissed', 'true');
+    } catch (e) {}
+  };
 
   // Keep fresh references to avoid stale closure during auto-advance
   const currentSurahRef = useRef(currentSurah);
@@ -177,6 +197,44 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-[#faf8f5] dark:bg-[#0b1411] bg-islamic-stars text-stone-900 dark:text-stone-100 flex flex-col selection:bg-emerald-600 selection:text-white transition-colors duration-200">
       {/* Top Main Navbar (Only visible on main pages, hidden on Reader page) */}
       {!readerTarget && <Navbar />}
+
+      {/* One-Time PWA Install Banner (Only shown to users who haven't installed yet, can be dismissed once) */}
+      {showInstallBanner && !isStandalone && !readerTarget && (
+        <div className="bg-gradient-to-r from-emerald-900 via-teal-950 to-emerald-900 text-white border-b border-emerald-700/40 px-4 py-2.5 shadow-md flex items-center justify-between gap-3 text-xs animate-in slide-in-from-top duration-300">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center flex-shrink-0 text-amber-300">
+              <DownloadCloud className="w-4 h-4" />
+            </div>
+            <div className="truncate">
+              <p className="font-semibold text-amber-300 leading-tight">
+                {settings.language === 'ml' ? 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാം' : 'Install App'}
+              </p>
+              <p className="text-[11px] text-stone-300 truncate">
+                {isIOS
+                  ? (settings.language === 'ml' ? 'Share ഐക്കൺ വഴി "Add to Home Screen" നൽകുക' : 'Tap Share then "Add to Home Screen"')
+                  : (settings.language === 'ml' ? 'ഓഫ്‌ലൈനായി വേഗത്തിൽ കേൾക്കാൻ ഇൻസ്റ്റാൾ ചെയ്യൂ' : 'Install on device for fast offline access')}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            {isInstallable && (
+              <button
+                onClick={() => promptInstall()}
+                className="bg-amber-400 hover:bg-amber-500 text-emerald-950 font-bold px-3 py-1.5 rounded-lg text-xs transition-colors shadow-sm"
+              >
+                {settings.language === 'ml' ? 'ഇൻസ്റ്റാൾ' : 'Install'}
+              </button>
+            )}
+            <button
+              onClick={handleDismissInstall}
+              className="p-1.5 text-stone-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              title={settings.language === 'ml' ? 'അടയ്ക്കുക' : 'Dismiss'}
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Playback Error Alert Toast */}
       {errorMessage && (

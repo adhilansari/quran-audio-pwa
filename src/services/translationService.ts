@@ -10,14 +10,23 @@
  * - High-speed open API fallback (api.alquran.cloud)
  */
 
-import { Ayah } from '@/types';
+import { Ayah, Surah } from '@/types';
 import { getCachedTranslation, saveCachedTranslation } from './db';
+import surahsData from '@/data/surahs.json';
 
 export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
-  // 1. Check IndexedDB offline cache
+  const surahs = surahsData as Surah[];
+  const surahMeta = surahs.find(s => s.id === surahId);
+  const expectedCount = surahMeta?.ayahCount || 0;
+
+  // 1. Check IndexedDB offline cache (ensure it is complete and healthy)
   const cached = await getCachedTranslation(surahId);
   if (cached && cached.length > 0) {
-    return cached;
+    // If complete or at least matches expected ayah count, use local cache immediately
+    if (expectedCount === 0 || cached.length >= expectedCount) {
+      return cached;
+    }
+    // If partial/corrupted, continue below to fetch full data
   }
 
   // 2. Check local bundled static translations
@@ -25,7 +34,7 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
     const res = await fetch(`/data/translations/${surahId}.json`);
     if (res.ok) {
       const data: Ayah[] = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data) && data.length > 0 && (expectedCount === 0 || data.length >= expectedCount)) {
         await saveCachedTranslation(surahId, data);
         return data;
       }
@@ -34,13 +43,14 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
     // Continue to network fetch
   }
 
-  // 3. High-speed dynamic fetch from open Quran CDN API (with 6s timeout for low-network resilience)
+  // 3. High-speed dynamic fetch from open Quran CDN API (with 12s timeout for large surahs)
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
     const apiUrl = `https://api.alquran.cloud/v1/surah/${surahId}/editions/quran-uthmani,ml.abdulhameed`;
     const res = await fetch(apiUrl, { cache: 'force-cache', signal: controller.signal });
     clearTimeout(timeoutId);
+
     if (res.ok) {
       const json = await res.json();
       if (json.code === 200 && Array.isArray(json.data) && json.data.length >= 2) {
@@ -57,13 +67,59 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
           };
         });
 
-        // Persist to IndexedDB so it's instantly available offline
-        await saveCachedTranslation(surahId, pairedAyahs);
-        return pairedAyahs;
+        if (pairedAyahs.length > 0) {
+          // Persist complete translation to IndexedDB so it's instantly available offline
+          await saveCachedTranslation(surahId, pairedAyahs);
+          return pairedAyahs;
+        }
       }
     }
   } catch (err) {
-    console.warn(`Could not fetch online translation for Surah ${surahId}:`, err);
+    console.warn(`Primary translation fetch failed for Surah ${surahId}:`, err);
+  }
+
+  // 4. Secondary fallback: Fetch editions separately if combined call failed
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    const [arRes, mlRes] = await Promise.all([
+      fetch(`https://api.alquran.cloud/v1/surah/${surahId}/quran-uthmani`, { signal: controller.signal }),
+      fetch(`https://api.alquran.cloud/v1/surah/${surahId}/ml.abdulhameed`, { signal: controller.signal })
+    ]);
+    clearTimeout(timeoutId);
+
+    if (arRes.ok && mlRes.ok) {
+      const arJson = await arRes.json();
+      const mlJson = await mlRes.json();
+
+      if (arJson.data?.ayahs && mlJson.data?.ayahs) {
+        const arabicData = arJson.data.ayahs;
+        const malayalamData = mlJson.data.ayahs;
+
+        const pairedAyahs: Ayah[] = arabicData.map((arItem: any, idx: number) => {
+          const mlItem = malayalamData[idx] || {};
+          return {
+            ayah: arItem.numberInSurah,
+            arabic: arItem.text,
+            malayalam: mlItem.text || '',
+            globalAyahNumber: arItem.number
+          };
+        });
+
+        if (pairedAyahs.length > 0) {
+          await saveCachedTranslation(surahId, pairedAyahs);
+          return pairedAyahs;
+        }
+      }
+    }
+  } catch (fallbackErr) {
+    console.warn(`Secondary translation fetch failed for Surah ${surahId}:`, fallbackErr);
+  }
+
+  // If online attempts failed but partial cache existed, return cached data as fallback
+  if (cached && cached.length > 0) {
+    return cached;
   }
 
   return [];
