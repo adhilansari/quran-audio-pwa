@@ -35,89 +35,11 @@ registerRoute(
   })
 );
 
-/**
- * Handle HTTP Range requests for cached audio.
- * Required for iOS Safari and mobile Chrome audio seeking when offline.
- */
-async function handleAudioRequest(request: Request): Promise<Response> {
-  const url = request.url;
-
-  try {
-    const audioCache = await caches.open('quran-audio-v1');
-    const cachedResponse = await audioCache.match(url);
-
-    if (cachedResponse) {
-      const rangeHeader = request.headers.get('range');
-
-      // If client requested a partial range (e.g. bytes=0- or bytes=1048576-)
-      if (rangeHeader) {
-        try {
-          const arrayBuffer = await cachedResponse.arrayBuffer();
-          const total = arrayBuffer.byteLength;
-
-          // Parse range: "bytes=start-end"
-          const matches = rangeHeader.match(/bytes=(\d*)-(\d*)/);
-          if (matches) {
-            const rawStart = matches[1];
-            const rawEnd = matches[2];
-
-            let start = rawStart ? parseInt(rawStart, 10) : 0;
-            let end = rawEnd ? parseInt(rawEnd, 10) : total - 1;
-
-            if (isNaN(start)) start = 0;
-            if (isNaN(end) || end >= total) end = total - 1;
-
-            // Sliced buffer for partial response
-            const slicedBuffer = arrayBuffer.slice(start, end + 1);
-
-            return new Response(slicedBuffer, {
-              status: 206,
-              statusText: 'Partial Content',
-              headers: {
-                'Content-Type': cachedResponse.headers.get('content-type') || 'audio/mpeg',
-                'Content-Range': `bytes ${start}-${end}/${total}`,
-                'Content-Length': String(slicedBuffer.byteLength),
-                'Accept-Ranges': 'bytes',
-                'Access-Control-Allow-Origin': '*',
-                'Cache-Control': 'public, max-age=31536000, immutable'
-              }
-            });
-          }
-        } catch (err) {
-          console.warn('[SW] Range slicing failed, returning full cached response:', err);
-        }
-      }
-
-      // Return full response if no Range header or fallback
-      return cachedResponse.clone();
-    }
-  } catch (cacheErr) {
-    console.warn('[SW] Cache check error:', cacheErr);
-  }
-
-  // Not in cache: stream natively over network.
-  // Never synthesize 503 or application/json for an audio element,
-  // which causes "The element has no supported sources".
-  return fetch(request);
-}
-
-// 5. Intercept audio requests (Cloudflare R2, EveryAyah, IslamicNetwork, local mp3s, or any audio file)
-registerRoute(
-  ({ request, url }) => {
-    return (
-      request.destination === 'audio' ||
-      url.pathname.endsWith('.mp3') ||
-      url.pathname.includes('/audio/') ||
-      url.hostname.includes('r2.dev') ||
-      url.hostname.includes('everyayah.com') ||
-      url.hostname.includes('islamic.network') ||
-      url.pathname.includes('malayalam quran mp3')
-    );
-  },
-  async ({ request }) => {
-    return handleAudioRequest(request);
-  }
-);
+// 5. Remote audio requests (Cloudflare R2, EveryAyah, IslamicNetwork)
+// are intentionally NOT intercepted by Service Worker fetch() to allow the browser's
+// native C++ media stack to handle HTTP Range requests (206 Partial Content) directly.
+// This completely prevents Chromium Android's "Service Worker fetch breaks audio Range requests / The element has no supported sources" bug.
+// Offline-downloaded audio is served seamlessly via CacheStorage Blob URLs directly in the main thread.
 
 // 6. Handle update prompts and message passing
 self.addEventListener('message', (event) => {

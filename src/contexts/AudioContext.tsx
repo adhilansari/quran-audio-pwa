@@ -96,7 +96,6 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     const audio = new Audio();
     audio.preload = 'metadata';
-    audio.crossOrigin = 'anonymous';
     audioRef.current = audio;
 
     const onTimeUpdate = () => {
@@ -153,6 +152,12 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const onCanPlay = () => {
       setIsLoading(false);
+      if (pendingSeekTimeRef.current !== null && pendingSeekTimeRef.current > 0) {
+        try {
+          audio.currentTime = pendingSeekTimeRef.current;
+        } catch {}
+        pendingSeekTimeRef.current = null;
+      }
     };
 
     const onCanPlayThrough = () => {
@@ -194,9 +199,9 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         console.warn('MediaError code:', mediaErr.code, mediaErr.message);
       }
       if (!navigator.onLine) {
-        setErrorMessage('Cannot play audio: Device is offline and this Surah is not downloaded.');
+        setErrorMessage('ഓഫ്‌ലൈനാണ്. ഈ സൂറത്ത് കേൾക്കാൻ ആദ്യം ഡൗൺലോഡ് ചെയ്യുക.');
       } else {
-        setErrorMessage('Failed to stream audio. Please check network connection or R2 URL.');
+        setErrorMessage('ഓഡിയോ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. നെറ്റ്‌വർക്ക് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.');
       }
     };
 
@@ -328,17 +333,24 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   };
 
-  // Load optional ayah timings
-  const loadTimings = async (surahId: number) => {
-    try {
-      const res = await fetch(`/data/timings/${surahId}.json`);
-      if (res.ok) {
-        const data = await res.json();
-        setActiveTimings(data);
-      } else {
-        setActiveTimings(null);
-      }
-    } catch {
+// Pre-configured ayah timing timestamps (Surah 1 Al-Fatiha; avoiding unnecessary 404 network requests for other surahs)
+const KNOWN_TIMINGS: Record<number, AyahTiming[]> = {
+  1: [
+    { ayah: 1, start: 0.0, end: 4.5 },
+    { ayah: 2, start: 4.5, end: 9.2 },
+    { ayah: 3, start: 9.2, end: 13.8 },
+    { ayah: 4, start: 13.8, end: 18.1 },
+    { ayah: 5, start: 18.1, end: 24.3 },
+    { ayah: 6, start: 24.3, end: 29.8 },
+    { ayah: 7, start: 29.8, end: 42.5 }
+  ]
+};
+
+  // Load optional ayah timings (only loads if available, completely preventing 404 NOT_FOUND errors in Network tab)
+  const loadTimings = (surahId: number) => {
+    if (KNOWN_TIMINGS[surahId]) {
+      setActiveTimings(KNOWN_TIMINGS[surahId]);
+    } else {
       setActiveTimings(null);
     }
   };
@@ -378,22 +390,21 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       // Resume position from history if no explicit start time given
       let startPos = startTime;
       if (startPos === undefined) {
-        const history = await getSurahHistory(surah.id);
-        if (history && history.position > 5 && history.position < (history.duration - 10)) {
-          startPos = history.position;
-        }
+        try {
+          const history = await getSurahHistory(surah.id);
+          if (history && history.position > 5 && history.position < (history.duration - 10)) {
+            startPos = history.position;
+          }
+        } catch {}
       }
 
       if (startPos && startPos > 0) {
         pendingSeekTimeRef.current = startPos;
-        if (audioRef.current.readyState >= 1) {
-          audioRef.current.currentTime = startPos;
-        }
       } else {
         pendingSeekTimeRef.current = null;
       }
     } else if (startTime !== undefined) {
-      if (audioRef.current.readyState >= 1) {
+      if (audioRef.current.readyState >= 2) {
         audioRef.current.currentTime = startTime;
       } else {
         pendingSeekTimeRef.current = startTime;
@@ -407,8 +418,12 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       console.warn('Play was prevented or failed:', err);
       setIsLoading(false);
       setIsPlaying(false);
+      if (err.name === 'AbortError') {
+        // Superseded by another play call; do not display error to user
+        return;
+      }
       if (!navigator.onLine) {
-        setErrorMessage('ഓഫ്‌ലൈനാണ്. ഈ സൂറത്ത് കേൾക്കാൻ ആദ്യം ഡൗൺലോഡ് ചെയ്യുക (You are offline).');
+        setErrorMessage('ഓഫ്‌ലൈനാണ്. ഈ സൂറത്ത് കേൾക്കാൻ ആദ്യം ഡൗൺലോഡ് ചെയ്യുക.');
       } else if (err.name === 'NotAllowedError') {
         // Autoplay blocked by user gesture policy
         setErrorMessage(null);
