@@ -29,7 +29,7 @@ import { Surah, Ayah, ThemeMode } from '@/types';
 import { useSettings } from '@/contexts/SettingsContext';
 import { useAudio } from '@/contexts/AudioContext';
 import { isBookmarked, addBookmark, removeBookmark, saveReadingHistory } from '@/services/db';
-import { loadSurahAyahs } from '@/services/translationService';
+import { loadSurahAyahs, cleanAyahBismillah } from '@/services/translationService';
 import { AyahShareModal } from '@/components/AyahShareModal';
 import surahsData from '@/data/surahs.json';
 
@@ -254,7 +254,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
       try {
         const data = await loadSurahAyahs(surah.id);
         if (isMounted) {
-          setAyahs(data);
+          setAyahs(cleanAyahBismillah(data, surah.id));
         }
       } catch (err) {
         if (isMounted) setAyahs([]);
@@ -675,14 +675,23 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             {surah.nameArabic}
           </h1>
           <h2 className="text-lg font-bold">
-            {settings.language === 'ml' ? surah.malayalamName : surah.englishName}
+            {settings.language === 'ml' ? surah.malayalamName : `${surah.englishName} (${surah.malayalamName})`}
           </h2>
-          <p className="text-xs text-emerald-200 italic mt-0.5">
-            "{settings.language === 'ml' ? surah.malayalamMeaning : surah.englishMeaning}"
-          </p>
+          <div className="mt-1 space-y-0.5">
+            {surah.malayalamMeaning && (
+              <p className="text-xs sm:text-sm font-semibold text-amber-200">
+                "{surah.malayalamMeaning}"
+              </p>
+            )}
+            {surah.englishMeaning && (
+              <p className="text-[11px] text-emerald-200/80 italic">
+                "{surah.englishMeaning}"
+              </p>
+            )}
+          </div>
 
-          {/* Bismillah Header (except Surah 9 At-Tawbah) */}
-          {surah.id !== 9 && (
+          {/* Bismillah Header (for all surahs except Surah 1 Al-Fatihah and Surah 9 At-Tawbah) */}
+          {surah.id !== 1 && surah.id !== 9 && (
             <div className="mt-5 pt-4 border-t border-emerald-700/60">
               <p className="font-arabic text-2xl sm:text-3xl text-amber-200">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ

@@ -14,6 +14,28 @@ import { Ayah, Surah } from '@/types';
 import { getCachedTranslation, saveCachedTranslation } from './db';
 import surahsData from '@/data/surahs.json';
 
+/**
+ * Strips prepended Bismillah from Ayah 1 of any surah other than Surah 1 (Al-Fatihah).
+ * In standard Quranic scripture, Bismillah is a separate opening invocation,
+ * which is presented once in the Surah Header Card, not inside verse 1.
+ */
+export function cleanAyahBismillah(ayahs: Ayah[], surahId: number): Ayah[] {
+  if (surahId === 1 || !Array.isArray(ayahs) || ayahs.length === 0) {
+    return ayahs;
+  }
+  const bismillahRegex = /^(\s*بِ?سْمِ[\s\S]*?(?:ٱلرَّحِيمِ|الرَّحِيمِ|الرَّحِيم|ٱلرَّحِيم|ٱلرَّحِيمِ|الرَّحِيمِ)\s*)/u;
+
+  return ayahs.map((ayah) => {
+    if (ayah.ayah === 1 && typeof ayah.arabic === 'string' && bismillahRegex.test(ayah.arabic)) {
+      const cleaned = ayah.arabic.replace(bismillahRegex, '').trim();
+      if (cleaned.length > 0) {
+        return { ...ayah, arabic: cleaned };
+      }
+    }
+    return ayah;
+  });
+}
+
 export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
   const surahs = surahsData as Surah[];
   const surahMeta = surahs.find(s => s.id === surahId);
@@ -24,7 +46,7 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
   if (cached && cached.length > 0) {
     // If complete or at least matches expected ayah count, use local cache immediately
     if (expectedCount === 0 || cached.length >= expectedCount) {
-      return cached;
+      return cleanAyahBismillah(cached, surahId);
     }
     // If partial/corrupted, continue below to fetch full data
   }
@@ -35,8 +57,9 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
     if (res.ok) {
       const data: Ayah[] = await res.json();
       if (Array.isArray(data) && data.length > 0 && (expectedCount === 0 || data.length >= expectedCount)) {
-        await saveCachedTranslation(surahId, data);
-        return data;
+        const cleaned = cleanAyahBismillah(data, surahId);
+        await saveCachedTranslation(surahId, cleaned);
+        return cleaned;
       }
     }
   } catch (e) {
@@ -68,9 +91,10 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
         });
 
         if (pairedAyahs.length > 0) {
+          const cleaned = cleanAyahBismillah(pairedAyahs, surahId);
           // Persist complete translation to IndexedDB so it's instantly available offline
-          await saveCachedTranslation(surahId, pairedAyahs);
-          return pairedAyahs;
+          await saveCachedTranslation(surahId, cleaned);
+          return cleaned;
         }
       }
     }
@@ -108,8 +132,9 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
         });
 
         if (pairedAyahs.length > 0) {
-          await saveCachedTranslation(surahId, pairedAyahs);
-          return pairedAyahs;
+          const cleaned = cleanAyahBismillah(pairedAyahs, surahId);
+          await saveCachedTranslation(surahId, cleaned);
+          return cleaned;
         }
       }
     }
@@ -119,7 +144,7 @@ export async function loadSurahAyahs(surahId: number): Promise<Ayah[]> {
 
   // If online attempts failed but partial cache existed, return cached data as fallback
   if (cached && cached.length > 0) {
-    return cached;
+    return cleanAyahBismillah(cached, surahId);
   }
 
   return [];

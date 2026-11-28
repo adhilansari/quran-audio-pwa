@@ -126,22 +126,33 @@ export const FullPlayer: React.FC<FullPlayerProps> = ({ surahs, onOpenReader }) 
 
           {/* Surah Names */}
           <h3 className="text-xl sm:text-2xl font-bold text-white mb-1">
-            {settings.language === 'ml' ? currentSurah.malayalamName : currentSurah.englishName}
+            {currentSurah.malayalamName}
           </h3>
 
           <p className="text-sm text-emerald-200 font-medium">
-            {settings.language === 'ml' ? currentSurah.englishName : currentSurah.malayalamName}
+            {currentSurah.englishName}
           </p>
 
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-amber-400/20 text-xs text-amber-200">
+          {/* Malayalam Meaning */}
+          {currentSurah.malayalamMeaning && (
+            <p className="text-xs sm:text-sm font-semibold text-amber-300 mt-1">
+              "{currentSurah.malayalamMeaning}"
+            </p>
+          )}
+
+          <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-amber-400/20 text-xs text-amber-200">
             <span>{currentSurah.ayahCount} {t('ayahCount')}</span>
           </div>
         </div>
 
         {/* Translation Meaning Subtitle */}
-        <p className="mt-4 text-xs sm:text-sm text-emerald-300/90 text-center max-w-xs italic">
-          "{settings.language === 'ml' ? currentSurah.malayalamMeaning : currentSurah.englishMeaning}"
-        </p>
+        <div className="mt-3 text-center max-w-xs">
+          {currentSurah.englishMeaning && (
+            <p className="text-xs text-emerald-300/80 italic">
+              "{currentSurah.englishMeaning}"
+            </p>
+          )}
+        </div>
       </div>
 
       {/* Bottom Audio Controls Container */}

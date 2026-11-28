@@ -58,7 +58,7 @@ export const MiniPlayer: React.FC<MiniPlayerProps> = ({ hasBottomNav = true }) =
               </span>
             </div>
             <p className="text-[11px] text-emerald-200/80 truncate">
-              {settings.language === 'ml' ? currentSurah.englishName : currentSurah.malayalamName} • {currentSurah.ayahCount} Ayahs
+              {currentSurah.malayalamMeaning ? `"${currentSurah.malayalamMeaning}" • ` : ''}{settings.language === 'ml' ? currentSurah.englishName : currentSurah.malayalamName} • {currentSurah.ayahCount} Ayahs
             </p>
           </div>
         </div>
