@@ -7,13 +7,16 @@ import surahsData from '@/data/surahs.json';
 import { Surah } from '@/types';
 
 interface StorageManagerProps {
-  onClearAll?: () => void;
+  onClearAll?: () => Promise<void> | void;
+  refreshTrigger?: number;
+  onRefresh?: () => void;
 }
 
-export const StorageManager: React.FC<StorageManagerProps> = ({ onClearAll }) => {
+export const StorageManager: React.FC<StorageManagerProps> = ({ onClearAll, refreshTrigger, onRefresh }) => {
   const { settings } = useSettings();
   const [storage, setStorage] = useState<StorageEstimateResult | null>(null);
   const [loading, setLoading] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
   const refreshEstimate = async () => {
     setLoading(true);
@@ -24,7 +27,7 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ onClearAll }) =>
 
   useEffect(() => {
     refreshEstimate();
-  }, []);
+  }, [refreshTrigger]);
 
   const handleRequestPersistence = async () => {
     const success = await requestStoragePersistence();
@@ -41,19 +44,27 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ onClearAll }) =>
   };
 
   const handleClear = async () => {
-    if (onClearAll) {
-      onClearAll();
-      await refreshEstimate();
-      return;
-    }
     const msg = settings.language === 'ml'
       ? 'ഡൗൺലോഡ് ചെയ്ത എല്ലാ ഓഡിയോ ഫയലുകളും ഒഴിവാക്കണോ? ഇത് പിന്നീട് വീണ്ടും ഡൗൺലോഡ് ചെയ്യേണ്ടി വരും.'
-      : 'Are you sure you want to delete all downloaded audio files?';
-    if (confirm(msg)) {
-      setLoading(true);
-      await downloadManager.clearAllDownloads(surahsData as Surah[]);
+      : 'Are you sure you want to delete all downloaded audio files? This cannot be undone.';
+    
+    if (!confirm(msg)) return;
+
+    setClearing(true);
+    try {
+      if (onClearAll) {
+        await onClearAll();
+      } else {
+        await downloadManager.clearAllDownloads(surahsData as Surah[]);
+      }
+    } catch (err) {
+      console.error('Failed to clear downloads:', err);
+    } finally {
+      // Small pause to let mobile browser quota calculation synchronize
+      await new Promise(r => setTimeout(r, 200));
       await refreshEstimate();
-      setLoading(false);
+      setClearing(false);
+      if (onRefresh) onRefresh();
     }
   };
 
@@ -161,10 +172,21 @@ export const StorageManager: React.FC<StorageManagerProps> = ({ onClearAll }) =>
         <div className="pt-2 border-t border-stone-100 dark:border-emerald-950/80 flex justify-end">
           <button
             onClick={handleClear}
-            className="flex items-center gap-1 text-xs text-rose-600 dark:text-rose-400 font-semibold hover:underline"
+            disabled={clearing}
+            className={`flex items-center gap-1.5 text-xs text-rose-600 dark:text-rose-400 font-semibold hover:underline ${
+              clearing ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
           >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>{settings.language === 'ml' ? 'ഓഡിയോ ക്ലിയർ ചെയ്യുക' : 'Clear Downloaded Audio'}</span>
+            <Trash2 className={`w-3.5 h-3.5 ${clearing ? 'animate-spin' : ''}`} />
+            <span>
+              {clearing
+                ? settings.language === 'ml'
+                  ? 'നീക്കം ചെയ്യുന്നു...'
+                  : 'Clearing audio...'
+                : settings.language === 'ml'
+                  ? 'ഓഡിയോ ക്ലിയർ ചെയ്യുക'
+                  : 'Clear Downloaded Audio'}
+            </span>
           </button>
         </div>
       )}

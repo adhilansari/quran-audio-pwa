@@ -18,6 +18,8 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
   const { playSurah } = useAudio();
   const [downloadsMap, setDownloadsMap] = useState<Record<number, DownloadTask>>({});
   const [showCellularWarning, setShowCellularWarning] = useState(false);
+  const [storageTrigger, setStorageTrigger] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const refreshTasks = async () => {
     const list = await getAllDownloads();
@@ -26,6 +28,13 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
       map[t.surahId] = t;
     });
     setDownloadsMap(map);
+  };
+
+  const handleManualRefresh = async () => {
+    setIsRefreshing(true);
+    await refreshTasks();
+    setStorageTrigger(prev => prev + 1);
+    setTimeout(() => setIsRefreshing(false), 400);
   };
 
   useEffect(() => {
@@ -53,20 +62,30 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
   };
 
   const handleClearAll = async () => {
-    if (confirm('Are you sure you want to delete all downloaded audio files? This cannot be undone.')) {
-      await downloadManager.clearAllDownloads(surahs);
-      await refreshTasks();
-    }
+    await downloadManager.clearAllDownloads(surahs);
+    await refreshTasks();
+    setStorageTrigger(prev => prev + 1);
   };
 
   const handleDeleteSurah = async (surah: Surah) => {
-    await downloadManager.deleteDownload(surah);
+    const msg = settings.language === 'ml'
+      ? `${surah.number}. ${surah.malayalamName} ഡൗൺലോഡ് ചെയ്ത ഫയൽ ഒഴിവാക്കണോ?`
+      : `Delete downloaded audio for ${surah.number}. ${surah.englishName}?`;
+    if (confirm(msg)) {
+      await downloadManager.deleteDownload(surah);
+      await refreshTasks();
+      setStorageTrigger(prev => prev + 1);
+    }
   };
 
   return (
     <div className="space-y-4 animate-in fade-in duration-200">
       {/* Storage Manager Bar */}
-      <StorageManager onClearAll={completedDownloads.length > 0 ? handleClearAll : undefined} />
+      <StorageManager
+        onClearAll={handleClearAll}
+        refreshTrigger={storageTrigger}
+        onRefresh={refreshTasks}
+      />
 
       {/* Batch Download All Banner */}
       <div className="bg-gradient-to-r from-emerald-800 to-emerald-900 text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-3">
@@ -164,9 +183,19 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
 
       {/* Completed Offline Downloads List */}
       <div className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400 px-1 flex items-center justify-between">
-          <span>{t('offlineDownloaded')} ({completedDownloads.length})</span>
-        </h3>
+        <div className="flex items-center justify-between px-1">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400">
+            {t('offlineDownloaded')} ({completedDownloads.length})
+          </h3>
+          <button
+            onClick={handleManualRefresh}
+            className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-amber-400 font-semibold hover:opacity-80 transition-all p-1 rounded-lg"
+            title={settings.language === 'ml' ? 'ഡൗൺലോഡുകൾ റിഫ്രഷ് ചെയ്യുക' : 'Refresh Downloads'}
+          >
+            <RotateCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <span>{settings.language === 'ml' ? 'റിഫ്രഷ്' : 'Refresh'}</span>
+          </button>
+        </div>
 
         {completedDownloads.length === 0 ? (
           <div className="text-center py-10 bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 p-6 text-stone-500">

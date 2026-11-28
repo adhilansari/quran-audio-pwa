@@ -13,6 +13,7 @@
 import { APP_CONFIG } from '@/config';
 import { Surah, DownloadTask, DownloadStatus } from '@/types';
 import { saveDownload, getDownload, deleteDownloadMeta, clearAllDownloadsMeta, getAllDownloads } from './db';
+import surahsData from '@/data/surahs.json';
 
 type ProgressCallback = (task: DownloadTask) => void;
 
@@ -57,11 +58,18 @@ class DownloadManager {
   public async isDownloaded(surah: Surah): Promise<boolean> {
     try {
       const url = this.getAudioUrl(surah);
-      const cache = await caches.open(APP_CONFIG.cacheNames.audio);
-      const match = await cache.match(url);
-      if (match) return true;
+      if (typeof caches !== 'undefined') {
+        const cache = await caches.open(APP_CONFIG.cacheNames.audio);
+        const match = await cache.match(url);
+        if (match) return true;
 
-      // Also check fallback if file matches by name
+        // Also check keys for matching filename in case of relative/absolute origin differences
+        const keys = await cache.keys();
+        const found = keys.some(k => k.url.includes(surah.audioFile));
+        if (found) return true;
+      }
+
+      // Check IndexedDB metadata
       const meta = await getDownload(surah.id);
       return meta?.status === 'completed';
     } catch (e) {
@@ -226,9 +234,25 @@ class DownloadManager {
     this.pauseDownload(surah.id);
 
     try {
-      const url = this.getAudioUrl(surah);
-      const cache = await caches.open(APP_CONFIG.cacheNames.audio);
-      await cache.delete(url);
+      if (typeof caches !== 'undefined') {
+        const cacheNames = await caches.keys();
+        for (const name of cacheNames) {
+          if (name.includes('audio') || name === APP_CONFIG.cacheNames.audio) {
+            try {
+              const cache = await caches.open(name);
+              await cache.delete(this.getAudioUrl(surah));
+              const keys = await cache.keys();
+              for (const req of keys) {
+                if (req.url.includes(surah.audioFile) || (surah.id && req.url.includes(`/${String(surah.id).padStart(3, '0')}`))) {
+                  await cache.delete(req);
+                }
+              }
+            } catch (err) {
+              console.warn(`Error deleting audio for surah ${surah.id} from cache ${name}:`, err);
+            }
+          }
+        }
+      }
     } catch (e) {
       console.warn('Error deleting cached audio:', e);
     }
@@ -258,24 +282,56 @@ class DownloadManager {
   /**
    * Clear all downloaded audios and metadata
    */
-  public async clearAllDownloads(surahs: Surah[]): Promise<void> {
+  public async clearAllDownloads(surahs?: Surah[]): Promise<void> {
+    const targetSurahs = surahs && surahs.length > 0 ? surahs : (surahsData as Surah[]);
+
     // Abort all active downloads
     this.activeControllers.forEach(c => c.abort());
     this.activeControllers.clear();
     this.queue = [];
 
-    // Delete audio cache
+    // Delete all audio entries from CacheStorage
     try {
-      await caches.delete(APP_CONFIG.cacheNames.audio);
+      if (typeof caches !== 'undefined') {
+        const cacheNames = await caches.keys();
+        for (const name of cacheNames) {
+          try {
+            const cache = await caches.open(name);
+            const keys = await cache.keys();
+            for (const req of keys) {
+              const u = req.url.toLowerCase();
+              if (
+                u.endsWith('.mp3') ||
+                u.includes('/audio/') ||
+                u.includes('r2.dev') ||
+                u.includes('everyayah') ||
+                u.includes('islamic.network') ||
+                u.includes('malayalam%20quran%20mp3')
+              ) {
+                await cache.delete(req);
+              }
+            }
+
+            // If it's specifically the dedicated audio cache, clear completely and delete
+            if (name.includes('audio') || name === APP_CONFIG.cacheNames.audio) {
+              const remainingKeys = await cache.keys();
+              await Promise.allSettled(remainingKeys.map(k => cache.delete(k)));
+              await caches.delete(name);
+            }
+          } catch (err) {
+            console.warn(`Error clearing audio cache ${name}:`, err);
+          }
+        }
+      }
     } catch (e) {
       console.warn('Error deleting audio cache:', e);
     }
 
-    // Clear DB
+    // Clear DB metadata
     await clearAllDownloadsMeta();
 
-    // Notify all
-    surahs.forEach(s => {
+    // Notify all target surahs
+    targetSurahs.forEach(s => {
       this.notify({
         surahId: s.id,
         audioFile: s.audioFile,
