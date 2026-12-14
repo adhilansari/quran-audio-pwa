@@ -14,7 +14,7 @@ interface SurahListViewProps {
 
 export const SurahListView: React.FC<SurahListViewProps> = ({ surahs, onOpenReader }) => {
   const { settings, t } = useSettings();
-  const { currentSurah, isPlaying, isLoading, playSurah, togglePlay } = useAudio();
+  const { currentSurah, isPlaying, isLoading, playSurah, togglePlay, openFullPlayer } = useAudio();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterTab, setFilterTab] = useState<'all' | 'downloaded' | 'bookmarked'>('all');
@@ -168,9 +168,14 @@ export const SurahListView: React.FC<SurahListViewProps> = ({ surahs, onOpenRead
                     : 'border-stone-200 dark:border-emerald-950/70 hover:border-emerald-300 dark:hover:border-emerald-900'
                 }`}
               >
-                {/* Left: Medallion & Names */}
+                {/* Left: Medallion & Names - Audio-first: open music player directly */}
                 <div
-                  onClick={() => onOpenReader(surah)}
+                  onClick={() => {
+                    if (currentSurah?.id !== surah.id || !isPlaying) {
+                      playSurah(surah);
+                    }
+                    openFullPlayer();
+                  }}
                   className="flex items-center gap-3 min-w-0 cursor-pointer flex-1"
                 >
                   <div className="w-10 h-10 rounded-xl bg-stone-100 dark:bg-emerald-950/80 border border-stone-200 dark:border-emerald-900 flex items-center justify-center font-bold text-stone-800 dark:text-amber-300 text-sm flex-shrink-0">

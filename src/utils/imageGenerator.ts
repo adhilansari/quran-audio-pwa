@@ -195,7 +195,7 @@ export async function generateAyahImageBlob(surah: Surah, ayah: Ayah): Promise<B
   ctx.fillStyle = '#94a3b8';
   ctx.font = '22px "Plus Jakarta Sans", "Noto Sans Malayalam", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('📖 ഖുർആൻ മലയാളം ഓഡിയോ • mlquran.vercel.app', width / 2, footerY);
+  ctx.fillText('📖 ഖുർആൻ മലയാളം ഓഡിയോ • mlquran.infivva.com', width / 2, footerY);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -213,7 +213,7 @@ export async function generateAyahImageBlob(surah: Surah, ayah: Ayah): Promise<B
  * Formatted plain text for sharing / clipboard
  */
 export function formatAyahShareText(surah: Surah, ayah: Ayah): string {
-  return `${ayah.arabic}\n\n${ayah.malayalam}\n\n[വിശുദ്ധ ഖുർആൻ ${surah.id}:${ayah.ayah} • ${surah.malayalamName}]\nhttps://mlquran.vercel.app/`;
+  return `${ayah.arabic}\n\n${ayah.malayalam}\n\n[വിശുദ്ധ ഖുർആൻ ${surah.id}:${ayah.ayah} • ${surah.malayalamName}]\nhttps://mlquran.infivva.com/`;
 }
 
 /**
@@ -230,7 +230,7 @@ export async function shareAyahImage(surah: Surah, ayah: Ayah): Promise<{ shared
       await navigator.share({
         files: [file],
         title: `ഖുർആൻ ${surah.malayalamName} (${surah.id}:${ayah.ayah})`,
-        text: `വിശുദ്ധ ഖുർആൻ ${surah.malayalamName} (${surah.id}:${ayah.ayah})\nhttps://mlquran.vercel.app/`
+        text: `വിശുദ്ധ ഖുർആൻ ${surah.malayalamName} (${surah.id}:${ayah.ayah})\nhttps://mlquran.infivva.com/`
       });
       return { shared: true };
     }

@@ -34,7 +34,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onNavigateTab
 }) => {
   const { settings, t } = useSettings();
-  const { playSurah, togglePlay, currentSurah, isPlaying, isLoading } = useAudio();
+  const { playSurah, togglePlay, openFullPlayer, currentSurah, isPlaying, isLoading } = useAudio();
   const [lastHistory, setLastHistory] = useState<PlayHistory | null>(null);
   const [readingHistory, setReadingHistory] = useState<ReadingHistoryItem[]>([]);
   const [dailyAyahIndex, setDailyAyahIndex] = useState(() => getDailyAyahIndex());
@@ -134,9 +134,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Continue Listening Card (Audio history) */}
       {lastPlayedSurah && (
-        <div className="bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 p-4 shadow-sm flex items-center justify-between gap-3">
+        <div
+          onClick={() => {
+            if (currentSurah?.id === lastPlayedSurah.id) {
+              if (!isPlaying) playSurah(lastPlayedSurah, lastHistory?.position);
+              openFullPlayer();
+            } else {
+              playSurah(lastPlayedSurah, lastHistory?.position);
+              openFullPlayer();
+            }
+          }}
+          className="bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 hover:border-amber-400/60 dark:hover:border-amber-400/40 p-4 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition-all group"
+        >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-xl bg-amber-100 dark:bg-emerald-950 text-emerald-800 dark:text-amber-400 border border-amber-300/40 flex items-center justify-center font-bold text-sm flex-shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-amber-100 dark:bg-emerald-950 text-emerald-800 dark:text-amber-400 border border-amber-300/40 flex items-center justify-center font-bold text-sm flex-shrink-0 group-hover:scale-105 transition-transform">
               {lastPlayedSurah.number}
             </div>
             <div className="min-w-0">
@@ -153,7 +164,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           <button
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               if (currentSurah?.id === lastPlayedSurah.id && isPlaying) {
                 togglePlay();
               } else {
@@ -260,28 +272,65 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          {quickSurahs.map(surah => (
-            <div
-              key={surah.id}
-              onClick={() => onOpenReader(surah)}
-              className="surah-card bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 p-3.5 hover:border-emerald-400 dark:hover:border-emerald-800 cursor-pointer shadow-sm transition-all"
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-amber-300 font-bold text-xs flex items-center justify-center">
-                  {surah.number}
-                </span>
-                <span className="font-arabic text-sm text-emerald-800 dark:text-amber-300">
-                  {surah.nameArabic}
-                </span>
+          {quickSurahs.map(surah => {
+            const isActive = currentSurah?.id === surah.id;
+            const isPlayingThis = isActive && isPlaying;
+            const isLoadingThis = isActive && isLoading;
+
+            return (
+              <div
+                key={surah.id}
+                onClick={() => onSelectSurah(surah)}
+                className={`surah-card bg-white dark:bg-[#12201c] rounded-2xl border p-3.5 cursor-pointer shadow-sm transition-all group ${
+                  isActive
+                    ? 'border-amber-400 dark:border-amber-400/70 ring-1 ring-amber-400/30'
+                    : 'border-stone-200 dark:border-emerald-950 hover:border-emerald-400 dark:hover:border-emerald-800'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-6 h-6 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-amber-300 font-bold text-xs flex items-center justify-center">
+                      {surah.number}
+                    </span>
+                    <span className={`w-6 h-6 rounded-full flex items-center justify-center transition-colors ${
+                      isPlayingThis
+                        ? 'bg-amber-400 text-emerald-950'
+                        : 'bg-emerald-800/90 text-amber-300 group-hover:bg-emerald-700'
+                    }`}>
+                      {isLoadingThis ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : isPlayingThis ? (
+                        <Pause className="w-3 h-3 fill-current" />
+                      ) : (
+                        <Play className="w-3 h-3 fill-current ml-0.5" />
+                      )}
+                    </span>
+                  </div>
+                  <span className="font-arabic text-sm text-emerald-800 dark:text-amber-300">
+                    {surah.nameArabic}
+                  </span>
+                </div>
+                <h3 className="font-bold text-sm text-stone-900 dark:text-white truncate">
+                  {settings.language === 'ml' ? surah.malayalamName : surah.englishName}
+                </h3>
+                <div className="flex items-center justify-between gap-1 mt-0.5">
+                  <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
+                    {surah.englishName} • {surah.ayahCount} Ayahs
+                  </p>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenReader(surah);
+                    }}
+                    className="p-1 rounded-md text-stone-400 hover:text-emerald-700 dark:hover:text-amber-300 hover:bg-stone-100 dark:hover:bg-emerald-950/70 transition-colors flex-shrink-0"
+                    title={t('readerMode')}
+                  >
+                    <BookOpen className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
-              <h3 className="font-bold text-sm text-stone-900 dark:text-white truncate">
-                {settings.language === 'ml' ? surah.malayalamName : surah.englishName}
-              </h3>
-              <p className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
-                {surah.englishName} • {surah.ayahCount} Ayahs
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

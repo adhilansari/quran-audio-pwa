@@ -11,7 +11,7 @@ const surahsData = JSON.parse(
   fs.readFileSync(path.resolve(rootDir, 'src/data/surahs.json'), 'utf-8')
 );
 
-const baseUrl = 'https://mlquran.vercel.app';
+const baseUrl = 'https://mlquran.infivva.com';
 const currentDate = new Date().toISOString().split('T')[0];
 
 let sitemap = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,8 +1,68 @@
+# Robots.txt for Quran Malayalam Audio App (https://mlquran.infivva.com)
+# Standard Search Engines & AI Search / LLM Crawlers Welcome
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# AI Search & LLM Indexing Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
 User-agent: *
 Allow: /
 
-# Host
-Host: https://mlquran.vercel.app
+# Canonical Host
+Host: https://mlquran.infivva.com
 
-# Sitemap
-Sitemap: https://mlquran.vercel.app/sitemap.xml
+# XML Sitemap & AI LLM Index
+Sitemap: https://mlquran.infivva.com/sitemap.xml
+# AI / LLM Context Index: https://mlquran.infivva.com/llms.txt
+# Full 114 Surahs AI Index: https://mlquran.infivva.com/llms-full.txt

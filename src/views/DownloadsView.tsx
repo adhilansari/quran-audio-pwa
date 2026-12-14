@@ -15,7 +15,7 @@ interface DownloadsViewProps {
 
 export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
   const { t, settings } = useSettings();
-  const { playSurah } = useAudio();
+  const { playSurah, openFullPlayer } = useAudio();
   const [downloadsMap, setDownloadsMap] = useState<Record<number, DownloadTask>>({});
   const [showCellularWarning, setShowCellularWarning] = useState(false);
   const [storageTrigger, setStorageTrigger] = useState(0);
@@ -212,7 +212,11 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
               return (
                 <div
                   key={task.surahId}
-                  className="bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 p-3.5 shadow-sm flex items-center justify-between gap-3"
+                  onClick={() => {
+                    playSurah(surah);
+                    openFullPlayer();
+                  }}
+                  className="bg-white dark:bg-[#12201c] rounded-2xl border border-stone-200 dark:border-emerald-950 hover:border-emerald-400 dark:hover:border-emerald-800 p-3.5 shadow-sm flex items-center justify-between gap-3 cursor-pointer transition-all"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-amber-300 flex items-center justify-center font-bold text-sm flex-shrink-0">
@@ -228,9 +232,12 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ surahs }) => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <div className="flex items-center gap-1.5 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
                     <button
-                      onClick={() => playSurah(surah)}
+                      onClick={() => {
+                        playSurah(surah);
+                        openFullPlayer();
+                      }}
                       className="p-2 rounded-xl bg-emerald-800 text-amber-300 hover:bg-emerald-700 transition-colors"
                       title="Play"
                     >

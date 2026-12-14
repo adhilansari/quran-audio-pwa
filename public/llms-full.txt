@@ -1,0 +1,922 @@
+# Quran Malayalam Audio - Complete 114 Surahs Index (https://mlquran.infivva.com)
+
+Last Updated: 2026-12-14
+Official Website: https://mlquran.infivva.com/
+XML Sitemap: https://mlquran.infivva.com/sitemap.xml
+Malayalam Translation: Cheriyamundam Abdul Hameed Madani & Kunhi Mohammed Parappoor
+
+This file provides structured, complete chapter metadata for AI search engines (ChatGPT Search, Perplexity, Claude, Gemini) and indexers covering all 114 Surahs of the Holy Quran with Malayalam audio and text translation.
+
+## All 114 Surahs
+
+### 1. Al-Faatiha — അൽ ഫാത്തിഹ (الفاتحة)
+- **URL:** https://mlquran.infivva.com/?surah=1
+- **Malayalam Meaning:** പ്രാരംഭം
+- **English Meaning:** The Opening
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 7
+- **Audio File Size:** 0.75 MB
+
+### 2. Al-Baqarah — അൽ ബഖറ (البقرة)
+- **URL:** https://mlquran.infivva.com/?surah=2
+- **Malayalam Meaning:** പശു
+- **English Meaning:** The Cow
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 286
+- **Audio File Size:** 108.92 MB
+
+### 3. Aal-i-Imraan — ആലു ഇംറാൻ (آل عمران)
+- **URL:** https://mlquran.infivva.com/?surah=3
+- **Malayalam Meaning:** ഇംറാന്റെ കുടുംബം
+- **English Meaning:** The Family of Imran
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 200
+- **Audio File Size:** 56.50 MB
+
+### 4. An-Nisaa — അന്നിസാഅ് (النساء)
+- **URL:** https://mlquran.infivva.com/?surah=4
+- **Malayalam Meaning:** സ്ത്രീകൾ
+- **English Meaning:** The Women
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 176
+- **Audio File Size:** 66.39 MB
+
+### 5. Al-Maaida — അൽ മാഇദ (المائدة)
+- **URL:** https://mlquran.infivva.com/?surah=5
+- **Malayalam Meaning:** ഭക്ഷണത്തളിക
+- **English Meaning:** The Table Spread
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 120
+- **Audio File Size:** 44.44 MB
+
+### 6. Al-An'aam — അൽ അൻആം (الأنعام)
+- **URL:** https://mlquran.infivva.com/?surah=6
+- **Malayalam Meaning:** കന്നുകാലികൾ
+- **English Meaning:** The Cattle
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 165
+- **Audio File Size:** 49.46 MB
+
+### 7. Al-A'raaf — അൽ അഅ്റാഫ് (الأعراف)
+- **URL:** https://mlquran.infivva.com/?surah=7
+- **Malayalam Meaning:** ഉന്നതസ്ഥലങ്ങൾ
+- **English Meaning:** The Heights
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 206
+- **Audio File Size:** 63.33 MB
+
+### 8. Al-Anfaal — അൽ അൻഫാൽ (الأنفال)
+- **URL:** https://mlquran.infivva.com/?surah=8
+- **Malayalam Meaning:** യുദ്ധമുതലുകൾ
+- **English Meaning:** The Spoils of War
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 75
+- **Audio File Size:** 20.75 MB
+
+### 9. At-Tawba — അത്തൗബ (التوبة)
+- **URL:** https://mlquran.infivva.com/?surah=9
+- **Malayalam Meaning:** പശ്ചാത്താപം
+- **English Meaning:** The Repentance
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 129
+- **Audio File Size:** 41.96 MB
+
+### 10. Yunus — യൂനുസ് (يونس)
+- **URL:** https://mlquran.infivva.com/?surah=10
+- **Malayalam Meaning:** യൂനുസ് നബി
+- **English Meaning:** Jonah
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 109
+- **Audio File Size:** 29.81 MB
+
+### 11. Hud — ഹൂദ് (هود)
+- **URL:** https://mlquran.infivva.com/?surah=11
+- **Malayalam Meaning:** ഹൂദ് നബി
+- **English Meaning:** Hud
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 123
+- **Audio File Size:** 32.85 MB
+
+### 12. Yusuf — യൂസുഫ് (يوسف)
+- **URL:** https://mlquran.infivva.com/?surah=12
+- **Malayalam Meaning:** യൂസുഫ് നബി
+- **English Meaning:** Joseph
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 111
+- **Audio File Size:** 28.89 MB
+
+### 13. Ar-Ra'd — അർറഅ്ദ് (الرعد)
+- **URL:** https://mlquran.infivva.com/?surah=13
+- **Malayalam Meaning:** ഇടിനാദം
+- **English Meaning:** The Thunder
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 43
+- **Audio File Size:** 15.16 MB
+
+### 14. Ibrahim — ഇബ്രാഹീം (إبراهيم)
+- **URL:** https://mlquran.infivva.com/?surah=14
+- **Malayalam Meaning:** ഇബ്രാഹീം നബി
+- **English Meaning:** Abraham
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 52
+- **Audio File Size:** 0.93 MB
+
+### 15. Al-Hijr — അൽ ഹിജ്ർ (الحجر)
+- **URL:** https://mlquran.infivva.com/?surah=15
+- **Malayalam Meaning:** പാറക്കെട്ട്
+- **English Meaning:** The Rocky Tract
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 99
+- **Audio File Size:** 13.58 MB
+
+### 16. An-Nahl — അന്നഹ്ൽ (النحل)
+- **URL:** https://mlquran.infivva.com/?surah=16
+- **Malayalam Meaning:** തേനീച്ച
+- **English Meaning:** The Bee
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 128
+- **Audio File Size:** 33.42 MB
+
+### 17. Al-Israa — അൽ ഇസ്റാഅ് (الإسراء)
+- **URL:** https://mlquran.infivva.com/?surah=17
+- **Malayalam Meaning:** രാപ്രയാണം
+- **English Meaning:** The Night Journey
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 111
+- **Audio File Size:** 27.12 MB
+
+### 18. Al-Kahf — അൽ കഹ്ഫ് (الكهف)
+- **URL:** https://mlquran.infivva.com/?surah=18
+- **Malayalam Meaning:** ഗുഹ
+- **English Meaning:** The Cave
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 110
+- **Audio File Size:** 25.85 MB
+
+### 19. Maryam — മർയം (مريم)
+- **URL:** https://mlquran.infivva.com/?surah=19
+- **Malayalam Meaning:** മർയം ബീവി
+- **English Meaning:** Mary
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 98
+- **Audio File Size:** 18.04 MB
+
+### 20. Taa-Haa — ത്വാഹാ (طه)
+- **URL:** https://mlquran.infivva.com/?surah=20
+- **Malayalam Meaning:** ത്വാഹാ
+- **English Meaning:** Ta-Ha
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 135
+- **Audio File Size:** 24.33 MB
+
+### 21. Al-Anbiyaa — അൽ അൻബിയാഅ് (الأنبياء)
+- **URL:** https://mlquran.infivva.com/?surah=21
+- **Malayalam Meaning:** പ്രവാചകന്മാർ
+- **English Meaning:** The Prophets
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 112
+- **Audio File Size:** 20.78 MB
+
+### 22. Al-Hajj — അൽ ഹജ്ജ് (الحج)
+- **URL:** https://mlquran.infivva.com/?surah=22
+- **Malayalam Meaning:** തീർത്ഥാടനം
+- **English Meaning:** The Pilgrimage
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 78
+- **Audio File Size:** 21.45 MB
+
+### 23. Al-Muminoon — അൽ മുഅ്മിനൂൻ (المؤمنون)
+- **URL:** https://mlquran.infivva.com/?surah=23
+- **Malayalam Meaning:** സത്യവിശ്വാസികൾ
+- **English Meaning:** The Believers
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 118
+- **Audio File Size:** 18.42 MB
+
+### 24. An-Noor — അന്നൂർ (النور)
+- **URL:** https://mlquran.infivva.com/?surah=24
+- **Malayalam Meaning:** വെളിച്ചം
+- **English Meaning:** The Light
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 64
+- **Audio File Size:** 21.46 MB
+
+### 25. Al-Furqaan — അൽ ഫുർഖാൻ (الفرقان)
+- **URL:** https://mlquran.infivva.com/?surah=25
+- **Malayalam Meaning:** സത്യ-അസത്യ വിവേചകം
+- **English Meaning:** The Criterion
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 77
+- **Audio File Size:** 1.36 MB
+
+### 26. Ash-Shu'araa — അശ്ശുഅറാഅ് (الشعراء)
+- **URL:** https://mlquran.infivva.com/?surah=26
+- **Malayalam Meaning:** കവികൾ
+- **English Meaning:** The Poets
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 227
+- **Audio File Size:** 23.50 MB
+
+### 27. An-Naml — അന്നംല് (النمل)
+- **URL:** https://mlquran.infivva.com/?surah=27
+- **Malayalam Meaning:** ഉറുമ്പ്
+- **English Meaning:** The Ant
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 93
+- **Audio File Size:** 19.43 MB
+
+### 28. Al-Qasas — അൽ ഖസ്വസ്വ് (القصص)
+- **URL:** https://mlquran.infivva.com/?surah=28
+- **Malayalam Meaning:** ചരിത്രകഥകൾ
+- **English Meaning:** The Stories
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 88
+- **Audio File Size:** 24.25 MB
+
+### 29. Al-Ankaboot — അൽ അൻകബൂത്ത് (العنكبوت)
+- **URL:** https://mlquran.infivva.com/?surah=29
+- **Malayalam Meaning:** എട്ടുകാലി
+- **English Meaning:** The Spider
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 69
+- **Audio File Size:** 15.95 MB
+
+### 30. Ar-Room — അർറൂം (الروم)
+- **URL:** https://mlquran.infivva.com/?surah=30
+- **Malayalam Meaning:** റോമാക്കാർ
+- **English Meaning:** The Romans
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 60
+- **Audio File Size:** 13.87 MB
+
+### 31. Luqman — ലുഖ്മാൻ (لقمان)
+- **URL:** https://mlquran.infivva.com/?surah=31
+- **Malayalam Meaning:** ലുഖ്മാൻ മഹർഷി
+- **English Meaning:** Luqman
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 34
+- **Audio File Size:** 9.27 MB
+
+### 32. As-Sajda — അസ്സജദ (السجدة)
+- **URL:** https://mlquran.infivva.com/?surah=32
+- **Malayalam Meaning:** സാഷ്ടാംഗം
+- **English Meaning:** The Prostration
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 30
+- **Audio File Size:** 6.24 MB
+
+### 33. Al-Ahzaab — അൽ അഹ്സാബ് (الأحزاب)
+- **URL:** https://mlquran.infivva.com/?surah=33
+- **Malayalam Meaning:** സംഘടിത കക്ഷികൾ
+- **English Meaning:** The Combined Forces
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 73
+- **Audio File Size:** 22.46 MB
+
+### 34. Saba — സബഅ് (سبأ)
+- **URL:** https://mlquran.infivva.com/?surah=34
+- **Malayalam Meaning:** സബഅ് രാജ്യം
+- **English Meaning:** Sheba
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 54
+- **Audio File Size:** 14.20 MB
+
+### 35. Faatir — ഫാത്വിർ (فاطر)
+- **URL:** https://mlquran.infivva.com/?surah=35
+- **Malayalam Meaning:** സൃഷ്ടികർത്താവ്
+- **English Meaning:** Originator
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 45
+- **Audio File Size:** 12.17 MB
+
+### 36. Yaseen — യാസീൻ (يس)
+- **URL:** https://mlquran.infivva.com/?surah=36
+- **Malayalam Meaning:** യാസീൻ
+- **English Meaning:** Ya-Sin
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 83
+- **Audio File Size:** 13.26 MB
+
+### 37. As-Saaffaat — അസ്സ്വാഫാത്ത് (الصافات)
+- **URL:** https://mlquran.infivva.com/?surah=37
+- **Malayalam Meaning:** അണിനിരന്നവർ
+- **English Meaning:** Those Who Set The Ranks
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 182
+- **Audio File Size:** 17.05 MB
+
+### 38. Saad — സ്വാദ് (ص)
+- **URL:** https://mlquran.infivva.com/?surah=38
+- **Malayalam Meaning:** സ്വാദ്
+- **English Meaning:** The Letter Saad
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 88
+- **Audio File Size:** 13.13 MB
+
+### 39. Az-Zumar — അസ്സുമർ (الزمر)
+- **URL:** https://mlquran.infivva.com/?surah=39
+- **Malayalam Meaning:** കൂട്ടങ്ങൾ
+- **English Meaning:** The Crowds
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 75
+- **Audio File Size:** 19.93 MB
+
+### 40. Ghaafir — ഗാഫിർ (غافر)
+- **URL:** https://mlquran.infivva.com/?surah=40
+- **Malayalam Meaning:** പാപം പൊറുക്കുന്നവൻ
+- **English Meaning:** The Forgiver
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 85
+- **Audio File Size:** 20.30 MB
+
+### 41. Fussilat — ഫുസ്സിലത്ത് (فصلت)
+- **URL:** https://mlquran.infivva.com/?surah=41
+- **Malayalam Meaning:** വിശദീകരിക്കപ്പെട്ടത്
+- **English Meaning:** Explained In Detail
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 54
+- **Audio File Size:** 14.48 MB
+
+### 42. Ash-Shoora — അശ്ശൂറാ (الشورى)
+- **URL:** https://mlquran.infivva.com/?surah=42
+- **Malayalam Meaning:** കൂടിയാലോചന
+- **English Meaning:** The Consultation
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 53
+- **Audio File Size:** 15.07 MB
+
+### 43. Az-Zukhruf — അസ്സുഖ്റുഫ് (الزخرف)
+- **URL:** https://mlquran.infivva.com/?surah=43
+- **Malayalam Meaning:** സ്വർണ്ണാലങ്കാരം
+- **English Meaning:** The Gold Adornments
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 89
+- **Audio File Size:** 16.27 MB
+
+### 44. Ad-Dukhaan — അദ്ദുഖാൻ (الدخان)
+- **URL:** https://mlquran.infivva.com/?surah=44
+- **Malayalam Meaning:** പുക
+- **English Meaning:** The Smoke
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 59
+- **Audio File Size:** 6.90 MB
+
+### 45. Al-Jaathiya — അൽ ജാഥിയ (الجاثية)
+- **URL:** https://mlquran.infivva.com/?surah=45
+- **Malayalam Meaning:** മുട്ടുകുത്തിയവർ
+- **English Meaning:** The Crouching
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 37
+- **Audio File Size:** 8.09 MB
+
+### 46. Al-Ahqaf — അൽ അഹ്ഖാഫ് (الأحقاف)
+- **URL:** https://mlquran.infivva.com/?surah=46
+- **Malayalam Meaning:** മണൽക്കൂനകൾ
+- **English Meaning:** The Wind-Curved Sandhills
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 35
+- **Audio File Size:** 10.39 MB
+
+### 47. Muhammad — മുഹമ്മദ് (محمد)
+- **URL:** https://mlquran.infivva.com/?surah=47
+- **Malayalam Meaning:** മുഹമ്മദ് നബി
+- **English Meaning:** Muhammad
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 38
+- **Audio File Size:** 9.40 MB
+
+### 48. Al-Fath — അൽ ഫത്ഹ് (الفتح)
+- **URL:** https://mlquran.infivva.com/?surah=48
+- **Malayalam Meaning:** വിജയം
+- **English Meaning:** The Victory
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 29
+- **Audio File Size:** 10.37 MB
+
+### 49. Al-Hujuraat — അൽ ഹുജുറാത്ത് (الحجرات)
+- **URL:** https://mlquran.infivva.com/?surah=49
+- **Malayalam Meaning:** മുറികൾ
+- **English Meaning:** The Rooms
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 18
+- **Audio File Size:** 6.49 MB
+
+### 50. Qaaf — ഖാഫ് (ق)
+- **URL:** https://mlquran.infivva.com/?surah=50
+- **Malayalam Meaning:** ഖാഫ്
+- **English Meaning:** The Letter Qaf
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 45
+- **Audio File Size:** 7.30 MB
+
+### 51. Adh-Dhaariyaat — അദ്ദാരിയാത്ത് (الذاريات)
+- **URL:** https://mlquran.infivva.com/?surah=51
+- **Malayalam Meaning:** ചിതറിക്കുന്ന കാറ്റുകൾ
+- **English Meaning:** The Winnowing Winds
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 60
+- **Audio File Size:** 6.68 MB
+
+### 52. At-Toor — അത്ത്വൂർ (الطور)
+- **URL:** https://mlquran.infivva.com/?surah=52
+- **Malayalam Meaning:** തൂർ പർവ്വതം
+- **English Meaning:** The Mount
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 49
+- **Audio File Size:** 6.37 MB
+
+### 53. An-Najm — അന്നജ്മ് (النجم)
+- **URL:** https://mlquran.infivva.com/?surah=53
+- **Malayalam Meaning:** നക്ഷത്രം
+- **English Meaning:** The Star
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 62
+- **Audio File Size:** 7.06 MB
+
+### 54. Al-Qamar — അൽ ഖമർ (القمر)
+- **URL:** https://mlquran.infivva.com/?surah=54
+- **Malayalam Meaning:** ചന്ദ്രൻ
+- **English Meaning:** The Moon
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 55
+- **Audio File Size:** 7.47 MB
+
+### 55. Ar-Rahmaan — അർറഹ്മാൻ (الرحمن)
+- **URL:** https://mlquran.infivva.com/?surah=55
+- **Malayalam Meaning:** പരമകാരുണികൻ
+- **English Meaning:** The Beneficent
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 78
+- **Audio File Size:** 9.32 MB
+
+### 56. Al-Waaqia — അൽ വാഖിഅ (الواقعة)
+- **URL:** https://mlquran.infivva.com/?surah=56
+- **Malayalam Meaning:** അനിവാര്യ സംഭവം
+- **English Meaning:** The Inevitable
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 96
+- **Audio File Size:** 8.53 MB
+
+### 57. Al-Hadeed — അൽ ഹദീദ് (الحديد)
+- **URL:** https://mlquran.infivva.com/?surah=57
+- **Malayalam Meaning:** ഇരുമ്പ്
+- **English Meaning:** The Iron
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 29
+- **Audio File Size:** 10.91 MB
+
+### 58. Al-Mujaadila — അൽ മുജാദില (المجادلة)
+- **URL:** https://mlquran.infivva.com/?surah=58
+- **Malayalam Meaning:** തർക്കിച്ച സ്ത്രീ
+- **English Meaning:** The Pleading Woman
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 22
+- **Audio File Size:** 8.06 MB
+
+### 59. Al-Hashr — അൽ ഹശ്ർ (الحشر)
+- **URL:** https://mlquran.infivva.com/?surah=59
+- **Malayalam Meaning:** തുരത്തിയോടിക്കൽ
+- **English Meaning:** The Exile
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 24
+- **Audio File Size:** 8.14 MB
+
+### 60. Al-Mumtahana — അൽ മുംതഹന (الممتحنة)
+- **URL:** https://mlquran.infivva.com/?surah=60
+- **Malayalam Meaning:** പരീക്ഷിക്കപ്പെടുന്നവൾ
+- **English Meaning:** She That Is To Be Examined
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 13
+- **Audio File Size:** 6.30 MB
+
+### 61. As-Saff — അസ്സ്വഫ്ഫ് (الصف)
+- **URL:** https://mlquran.infivva.com/?surah=61
+- **Malayalam Meaning:** അണി
+- **English Meaning:** The Ranks
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 14
+- **Audio File Size:** 3.98 MB
+
+### 62. Al-Jumu'a — അൽ ജുമുഅ (الجمعة)
+- **URL:** https://mlquran.infivva.com/?surah=62
+- **Malayalam Meaning:** വെള്ളിയാഴ്ച
+- **English Meaning:** The Congregation
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 11
+- **Audio File Size:** 3.06 MB
+
+### 63. Al-Munaafiqoon — അൽ മുനാഫിഖൂൻ (المنافقون)
+- **URL:** https://mlquran.infivva.com/?surah=63
+- **Malayalam Meaning:** കപടവിശ്വാസികൾ
+- **English Meaning:** The Hypocrites
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 11
+- **Audio File Size:** 3.09 MB
+
+### 64. At-Taghaabun — അത്തഗാബുൻ (التغابن)
+- **URL:** https://mlquran.infivva.com/?surah=64
+- **Malayalam Meaning:** ലാഭനഷ്ടങ്ങൾ വെളിപ്പെടൽ
+- **English Meaning:** The Mutual Disillusion
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 18
+- **Audio File Size:** 4.17 MB
+
+### 65. At-Talaaq — അത്ത്വലാഖ് (الطلاق)
+- **URL:** https://mlquran.infivva.com/?surah=65
+- **Malayalam Meaning:** വിവാഹമോചനം
+- **English Meaning:** The Divorce
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 12
+- **Audio File Size:** 5.13 MB
+
+### 66. At-Tahreem — അത്തഹ്രീം (التحريم)
+- **URL:** https://mlquran.infivva.com/?surah=66
+- **Malayalam Meaning:** നിഷിദ്ധമാക്കൽ
+- **English Meaning:** The Prohibition
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 12
+- **Audio File Size:** 4.50 MB
+
+### 67. Al-Mulk — അൽ മുൽക് (الملك)
+- **URL:** https://mlquran.infivva.com/?surah=67
+- **Malayalam Meaning:** ആധിപത്യം
+- **English Meaning:** The Sovereignty
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 30
+- **Audio File Size:** 5.79 MB
+
+### 68. Al-Qalam — അൽ ഖലം (القلم)
+- **URL:** https://mlquran.infivva.com/?surah=68
+- **Malayalam Meaning:** എഴുത്തുകോൽ
+- **English Meaning:** The Pen
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 52
+- **Audio File Size:** 6.07 MB
+
+### 69. Al-Haaqqa — അൽ ഹാഖ്ഖ (الحاقة)
+- **URL:** https://mlquran.infivva.com/?surah=69
+- **Malayalam Meaning:** യഥാർത്ഥ സംഭവം
+- **English Meaning:** The Reality
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 52
+- **Audio File Size:** 5.25 MB
+
+### 70. Al-Ma'aarij — അൽ മആരിജ് (المعارج)
+- **URL:** https://mlquran.infivva.com/?surah=70
+- **Malayalam Meaning:** കയറുന്ന വഴികൾ
+- **English Meaning:** The Ascending Stairways
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 44
+- **Audio File Size:** 4.40 MB
+
+### 71. Nooh — നൂഹ് (نوح)
+- **URL:** https://mlquran.infivva.com/?surah=71
+- **Malayalam Meaning:** നൂഹ് നബി
+- **English Meaning:** Noah
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 28
+- **Audio File Size:** 4.26 MB
+
+### 72. Al-Jinn — അൽ ജിന്ന് (الجن)
+- **URL:** https://mlquran.infivva.com/?surah=72
+- **Malayalam Meaning:** ജിന്നുകൾ
+- **English Meaning:** The Jinn
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 28
+- **Audio File Size:** 5.12 MB
+
+### 73. Al-Muzzammil — അൽ മുസ്സമ്മിൽ (المزمل)
+- **URL:** https://mlquran.infivva.com/?surah=73
+- **Malayalam Meaning:** പുതച്ചു മൂടിയവൻ
+- **English Meaning:** The Enshrouded One
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 20
+- **Audio File Size:** 3.98 MB
+
+### 74. Al-Muddathir — അൽ മുദ്ദഥ്ഥിർ (المدثر)
+- **URL:** https://mlquran.infivva.com/?surah=74
+- **Malayalam Meaning:** വസ്ത്രം പുതച്ചവൻ
+- **English Meaning:** The Cloaked One
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 56
+- **Audio File Size:** 4.95 MB
+
+### 75. Al-Qiyaama — അൽ ഖിയാമ (القيامة)
+- **URL:** https://mlquran.infivva.com/?surah=75
+- **Malayalam Meaning:** ഉയിർത്തെഴുന്നേൽപ്പ്
+- **English Meaning:** The Resurrection
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 40
+- **Audio File Size:** 3.20 MB
+
+### 76. Al-Insaan — അൽ ഇൻസാൻ (الإنسان)
+- **URL:** https://mlquran.infivva.com/?surah=76
+- **Malayalam Meaning:** മനുഷ്യൻ
+- **English Meaning:** The Human
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 31
+- **Audio File Size:** 4.98 MB
+
+### 77. Al-Mursalaat — അൽ മുർസലാത്ത് (المرسلات)
+- **URL:** https://mlquran.infivva.com/?surah=77
+- **Malayalam Meaning:** അയക്കപ്പെടുന്ന കാറ്റുകൾ
+- **English Meaning:** The Emissaries
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 50
+- **Audio File Size:** 4.13 MB
+
+### 78. An-Naba — അന്നബഅ് (النبأ)
+- **URL:** https://mlquran.infivva.com/?surah=78
+- **Malayalam Meaning:** സുപ്രധാന വാർത്ത
+- **English Meaning:** The Tidings
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 40
+- **Audio File Size:** 4.00 MB
+
+### 79. An-Naazi'aat — അന്നാസിആത്ത് (النازعات)
+- **URL:** https://mlquran.infivva.com/?surah=79
+- **Malayalam Meaning:** തീവ്രമായി ഊരിയെടുക്കുന്നവ
+- **English Meaning:** Those Who Drag Forth
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 46
+- **Audio File Size:** 3.90 MB
+
+### 80. Abasa — അബസ (عبس)
+- **URL:** https://mlquran.infivva.com/?surah=80
+- **Malayalam Meaning:** മുഖം ചുളിച്ചു
+- **English Meaning:** He Frowned
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 42
+- **Audio File Size:** 3.16 MB
+
+### 81. At-Takweer — അത്തക്വീർ (التكوير)
+- **URL:** https://mlquran.infivva.com/?surah=81
+- **Malayalam Meaning:** ചുരുട്ടിപ്പൊതിയൽ
+- **English Meaning:** The Overthrowing
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 29
+- **Audio File Size:** 2.24 MB
+
+### 82. Al-Infitaar — അൽ ഇൻഫിത്വാർ (الانفطار)
+- **URL:** https://mlquran.infivva.com/?surah=82
+- **Malayalam Meaning:** പൊട്ടിപ്പിളരൽ
+- **English Meaning:** The Cleaving
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 19
+- **Audio File Size:** 1.76 MB
+
+### 83. Al-Mutaffifeen — അൽ മുത്വഫ്ഫിഫീൻ (المطففين)
+- **URL:** https://mlquran.infivva.com/?surah=83
+- **Malayalam Meaning:** അളവിൽ കുറക്കുന്നവർ
+- **English Meaning:** The Defrauding
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 36
+- **Audio File Size:** 3.59 MB
+
+### 84. Al-Inshiqaaq — അൽ ഇൻശിഖാഖ് (الانشقاق)
+- **URL:** https://mlquran.infivva.com/?surah=84
+- **Malayalam Meaning:** പിളർന്നുപോകൽ
+- **English Meaning:** The Splitting Open
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 25
+- **Audio File Size:** 2.38 MB
+
+### 85. Al-Burooj — അൽ ബുറൂജ് (البروج)
+- **URL:** https://mlquran.infivva.com/?surah=85
+- **Malayalam Meaning:** നക്ഷത്രമണ്ഡലങ്ങൾ
+- **English Meaning:** The Mansions of the Stars
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 22
+- **Audio File Size:** 2.43 MB
+
+### 86. At-Taariq — അത്ത്വാരിഖ് (الطارق)
+- **URL:** https://mlquran.infivva.com/?surah=86
+- **Malayalam Meaning:** രാത്രിയിലെത്തുന്നവൻ
+- **English Meaning:** The Morning Star
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 17
+- **Audio File Size:** 1.49 MB
+
+### 87. Al-A'laa — അൽ അഅ്ലാ (الأعلى)
+- **URL:** https://mlquran.infivva.com/?surah=87
+- **Malayalam Meaning:** അത്യുന്നതൻ
+- **English Meaning:** The Most High
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 19
+- **Audio File Size:** 1.62 MB
+
+### 88. Al-Ghaashiya — അൽ ഗാശിയ (الغاشية)
+- **URL:** https://mlquran.infivva.com/?surah=88
+- **Malayalam Meaning:** മൂടിപ്പൊതിയുന്ന വിപത്ത്
+- **English Meaning:** The Overwhelming
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 26
+- **Audio File Size:** 2.08 MB
+
+### 89. Al-Fajr — അൽ ഫജ്ർ (الفجر)
+- **URL:** https://mlquran.infivva.com/?surah=89
+- **Malayalam Meaning:** പ്രഭാതം
+- **English Meaning:** The Dawn
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 30
+- **Audio File Size:** 2.78 MB
+
+### 90. Al-Balad — അൽ ബലദ് (البلد)
+- **URL:** https://mlquran.infivva.com/?surah=90
+- **Malayalam Meaning:** വിശുദ്ധ നഗരം
+- **English Meaning:** The City
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 20
+- **Audio File Size:** 1.62 MB
+
+### 91. Ash-Shams — അശ്ശംസ് (الشمس)
+- **URL:** https://mlquran.infivva.com/?surah=91
+- **Malayalam Meaning:** സൂര്യൻ
+- **English Meaning:** The Sun
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 15
+- **Audio File Size:** 1.49 MB
+
+### 92. Al-Lail — അൽ ലൈൽ (الليل)
+- **URL:** https://mlquran.infivva.com/?surah=92
+- **Malayalam Meaning:** രാത്രി
+- **English Meaning:** The Night
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 21
+- **Audio File Size:** 1.74 MB
+
+### 93. Ad-Dhuhaa — അള്ളുഹാ (الضحى)
+- **URL:** https://mlquran.infivva.com/?surah=93
+- **Malayalam Meaning:** പൂർവ്വാഹ്നം
+- **English Meaning:** The Morning Hours
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 11
+- **Audio File Size:** 1.02 MB
+
+### 94. Ash-Sharh — അശ്ശർഹ് (الشرح)
+- **URL:** https://mlquran.infivva.com/?surah=94
+- **Malayalam Meaning:** മനശ്ശാന്തി
+- **English Meaning:** The Relief
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 8
+- **Audio File Size:** 0.78 MB
+
+### 95. At-Teen — അത്തീൻ (التين)
+- **URL:** https://mlquran.infivva.com/?surah=95
+- **Malayalam Meaning:** അത്തിപ്പഴം
+- **English Meaning:** The Fig
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 8
+- **Audio File Size:** 0.90 MB
+
+### 96. Al-Alaq — അൽ അലഖ് (العلق)
+- **URL:** https://mlquran.infivva.com/?surah=96
+- **Malayalam Meaning:** ഭ്രൂണം
+- **English Meaning:** The Clot
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 19
+- **Audio File Size:** 1.60 MB
+
+### 97. Al-Qadr — അൽ ഖദ്ർ (القدر)
+- **URL:** https://mlquran.infivva.com/?surah=97
+- **Malayalam Meaning:** നിർണ്ണയം
+- **English Meaning:** The Power
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 5
+- **Audio File Size:** 0.76 MB
+
+### 98. Al-Bayyina — അൽ ബയ്യിന (البينة)
+- **URL:** https://mlquran.infivva.com/?surah=98
+- **Malayalam Meaning:** വ്യക്തമായ തെളിവ്
+- **English Meaning:** The Clear Proof
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 8
+- **Audio File Size:** 1.84 MB
+
+### 99. Az-Zalzala — അസ്സൽസല (الزلزلة)
+- **URL:** https://mlquran.infivva.com/?surah=99
+- **Malayalam Meaning:** ഭൂകമ്പം
+- **English Meaning:** The Earthquake
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 8
+- **Audio File Size:** 0.94 MB
+
+### 100. Al-Aadiyaat — അൽ ആദിയാത്ത് (العاديات)
+- **URL:** https://mlquran.infivva.com/?surah=100
+- **Malayalam Meaning:** കിതച്ചോടുന്ന കുതിരകൾ
+- **English Meaning:** The Courser
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 11
+- **Audio File Size:** 1.08 MB
+
+### 101. Al-Qaari'a — അൽ ഖാരിഅ (القارعة)
+- **URL:** https://mlquran.infivva.com/?surah=101
+- **Malayalam Meaning:** ഭയങ്കര സംഭവം
+- **English Meaning:** The Calamity
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 11
+- **Audio File Size:** 0.96 MB
+
+### 102. At-Takaathur — അത്തകാഥുർ (التكاثر)
+- **URL:** https://mlquran.infivva.com/?surah=102
+- **Malayalam Meaning:** കൂടുതൽ നേടാനുള്ള ദുര
+- **English Meaning:** The Rivalry In World Increase
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 8
+- **Audio File Size:** 0.86 MB
+
+### 103. Al-Asr — അൽ അസ്വർ (العصر)
+- **URL:** https://mlquran.infivva.com/?surah=103
+- **Malayalam Meaning:** കാലം
+- **English Meaning:** The Declining Day
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 3
+- **Audio File Size:** 0.47 MB
+
+### 104. Al-Humaza — അൽ ഹുമസ (الهمزة)
+- **URL:** https://mlquran.infivva.com/?surah=104
+- **Malayalam Meaning:** കുത്തുവാക്ക് പറയുന്നവൻ
+- **English Meaning:** The Traducer
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 9
+- **Audio File Size:** 0.89 MB
+
+### 105. Al-Feel — അൽ ഫീൽ (الفيل)
+- **URL:** https://mlquran.infivva.com/?surah=105
+- **Malayalam Meaning:** ആനക്കൂട്ടം
+- **English Meaning:** The Elephant
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 5
+- **Audio File Size:** 0.68 MB
+
+### 106. Quraish — ഖുറൈശ് (قريش)
+- **URL:** https://mlquran.infivva.com/?surah=106
+- **Malayalam Meaning:** ഖുറൈശികൾ
+- **English Meaning:** Quraysh
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 4
+- **Audio File Size:** 0.58 MB
+
+### 107. Al-Maa'oon — അൽ മാഊൻ (الماعون)
+- **URL:** https://mlquran.infivva.com/?surah=107
+- **Malayalam Meaning:** പരോപകാരം
+- **English Meaning:** The Small Kindnesses
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 7
+- **Audio File Size:** 0.77 MB
+
+### 108. Al-Kawthar — അൽ കൗഥർ (الكوثر)
+- **URL:** https://mlquran.infivva.com/?surah=108
+- **Malayalam Meaning:** ധാരാളിത്തം
+- **English Meaning:** The Abundance
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 3
+- **Audio File Size:** 0.49 MB
+
+### 109. Al-Kaafiroon — അൽ കാഫിറൂൻ (الكافرون)
+- **URL:** https://mlquran.infivva.com/?surah=109
+- **Malayalam Meaning:** സത്യനിഷേധികൾ
+- **English Meaning:** The Disbelievers
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 6
+- **Audio File Size:** 0.67 MB
+
+### 110. An-Nasr — അന്നസ്വർ (النصر)
+- **URL:** https://mlquran.infivva.com/?surah=110
+- **Malayalam Meaning:** സഹായം
+- **English Meaning:** The Divine Support
+- **Revelation Type:** Medinan (മദനീ)
+- **Ayah Count:** 3
+- **Audio File Size:** 0.60 MB
+
+### 111. Al-Masad — അൽ മസദ് (المسد)
+- **URL:** https://mlquran.infivva.com/?surah=111
+- **Malayalam Meaning:** ഈന്തപ്പനച്ചരട്
+- **English Meaning:** The Palm Fibre
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 5
+- **Audio File Size:** 0.63 MB
+
+### 112. Al-Ikhlaas — അൽ ഇഖ്‌ലാസ് (الإخلاص)
+- **URL:** https://mlquran.infivva.com/?surah=112
+- **Malayalam Meaning:** നിഷ്കളങ്കത
+- **English Meaning:** The Sincerity
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 4
+- **Audio File Size:** 0.47 MB
+
+### 113. Al-Falaq — അൽ ഫലഖ് (الفلق)
+- **URL:** https://mlquran.infivva.com/?surah=113
+- **Malayalam Meaning:** പുലരി
+- **English Meaning:** The Daybreak
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 5
+- **Audio File Size:** 0.58 MB
+
+### 114. An-Naas — അന്നാസ് (الناس)
+- **URL:** https://mlquran.infivva.com/?surah=114
+- **Malayalam Meaning:** മനുഷ്യർ
+- **English Meaning:** Mankind
+- **Revelation Type:** Meccan (മക്കീ)
+- **Ayah Count:** 6
+- **Audio File Size:** 0.59 MB

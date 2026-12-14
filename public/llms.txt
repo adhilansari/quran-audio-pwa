@@ -1,0 +1,34 @@
+# Quran Malayalam Audio App (ഖുർആൻ മലയാളം ഓഡിയോ ആപ്പ്)
+
+> Audio-first, offline-capable Progressive Web App (PWA) for listening to the Holy Quran with Malayalam audio translation and reading all 114 Surahs with authentic Arabic Uthmani script and Malayalam meaning. Free, lightweight, and 100% ad-free.
+
+- **Official URL:** https://mlquran.infivva.com/
+- **Languages:** Malayalam (മലയാളം), Arabic (العربية), English
+- **Arabic Recitation:** Mishary Rashid Alafasy / Sheikh Abdul Basit
+- **Malayalam Translation:** Cheriyamundam Abdul Hameed Madani & Kunhi Mohammed Parappoor
+- **Developer:** Adhil Ansari (https://adhilansari.vercel.app/)
+- **Sitemap:** https://mlquran.infivva.com/sitemap.xml
+- **Complete 114 Surahs AI Index:** https://mlquran.infivva.com/llms-full.txt
+
+## Key Features
+- **Audio-First Experience:** Tap any Surah to immediately play Arabic recitation with Malayalam audio translation in a dedicated full-screen audio player with background notification controls (Lockscreen / MediaSession API), playback speed (0.75x - 2x), repeat modes, and sleep timer.
+- **Complete Offline Support:** Download individual Surahs or the full 114-Surah Quran (~1.31 GB) to play and read completely offline via IndexedDB and CacheStorage with persistent storage protection.
+- **Verse-by-Verse Reader:** Clean Arabic + Malayalam reading mode with font scaling, 7 curated reading themes (including Night Eye & AMOLED Midnight), draggable assistive quick-ball, auto-scroll, bookmarks, and WhatsApp/social Ayah image sharing.
+- **Installable Native-Style PWA:** Works seamlessly on Android Chrome, iOS Safari (Add to Home Screen), Windows, and macOS with zero ads or tracking.
+
+## Popular Surahs (Direct Links)
+- [Surah 1. Al-Faatiha (അൽ ഫാത്തിഹ / الفاتحة)](https://mlquran.infivva.com/?surah=1): "പ്രാരംഭം" (The Opening) • 7 Ayahs • Meccan
+- [Surah 2. Al-Baqarah (അൽ ബഖറ / البقرة)](https://mlquran.infivva.com/?surah=2): "പശു" (The Cow) • 286 Ayahs • Medinan
+- [Surah 18. Al-Kahf (അൽ കഹ്ഫ് / الكهف)](https://mlquran.infivva.com/?surah=18): "ഗുഹ" (The Cave) • 110 Ayahs • Meccan
+- [Surah 36. Yaseen (യാസീൻ / يس)](https://mlquran.infivva.com/?surah=36): "യാസീൻ" (Ya-Sin) • 83 Ayahs • Meccan
+- [Surah 55. Ar-Rahmaan (അർറഹ്മാൻ / الرحمن)](https://mlquran.infivva.com/?surah=55): "പരമകാരുണികൻ" (The Beneficent) • 78 Ayahs • Medinan
+- [Surah 56. Al-Waaqia (അൽ വാഖിഅ / الواقعة)](https://mlquran.infivva.com/?surah=56): "അനിവാര്യ സംഭവം" (The Inevitable) • 96 Ayahs • Meccan
+- [Surah 67. Al-Mulk (അൽ മുൽക് / الملك)](https://mlquran.infivva.com/?surah=67): "ആധിപത്യം" (The Sovereignty) • 30 Ayahs • Meccan
+- [Surah 78. An-Naba (അന്നബഅ് / النبأ)](https://mlquran.infivva.com/?surah=78): "സുപ്രധാന വാർത്ത" (The Tidings) • 40 Ayahs • Meccan
+- [Surah 112. Al-Ikhlaas (അൽ ഇഖ്‌ലാസ് / الإخلاص)](https://mlquran.infivva.com/?surah=112): "നിഷ്കളങ്കത" (The Sincerity) • 4 Ayahs • Meccan
+- [Surah 113. Al-Falaq (അൽ ഫലഖ് / الفلق)](https://mlquran.infivva.com/?surah=113): "പുലരി" (The Daybreak) • 5 Ayahs • Meccan
+- [Surah 114. An-Naas (അന്നാസ് / الناس)](https://mlquran.infivva.com/?surah=114): "മനുഷ്യർ" (Mankind) • 6 Ayahs • Meccan
+
+## Full Directory
+- [Complete 114 Surahs Catalog & Meanings](https://mlquran.infivva.com/llms-full.txt): Full metadata, Malayalam meanings, English meanings, verse counts, and links for all 114 chapters of the Holy Quran.
+- [XML Sitemap](https://mlquran.infivva.com/sitemap.xml): Crawlable URLs for homepage and all 114 Surahs.

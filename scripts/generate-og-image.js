@@ -130,9 +130,9 @@ async function generateOgImage() {
 
   <!-- URL Button Badge (Clean & Centered) -->
   <g transform="translate(600, 508)">
-    <rect x="-175" y="-22" width="350" height="44" rx="22" fill="#022c22" stroke="url(#gold)" stroke-width="1.5" />
+    <rect x="-185" y="-22" width="370" height="44" rx="22" fill="#022c22" stroke="url(#gold)" stroke-width="1.5" />
     <text x="0" y="7" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">
-      🌐 https://mlquran.vercel.app/
+      🌐 https://mlquran.infivva.com/
     </text>
   </g>
 

@@ -10,6 +10,8 @@ export const APP_CONFIG = {
   shortName: "Quran Audio",
   description: "Quran Audio with Malayalam Translation - Offline-first PWA Player and Reader",
   version: "1.0.0",
+  siteUrl: "https://mlquran.infivva.com",
+  domain: "mlquran.infivva.com",
 
   // Audio host: Cloudflare R2 bucket public URL
   // Default to public R2 URL or fallback relative URL

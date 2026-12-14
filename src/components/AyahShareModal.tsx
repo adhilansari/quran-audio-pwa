@@ -145,7 +145,7 @@ export const AyahShareModal: React.FC<AyahShareModalProps> = ({
 
             <div className="mt-4 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-stone-400">
               <span>ഖുർആൻ മലയാളം ഓഡിയോ</span>
-              <span>mlquran.vercel.app</span>
+              <span>mlquran.infivva.com</span>
             </div>
           </div>
 

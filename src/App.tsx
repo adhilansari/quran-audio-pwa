@@ -28,7 +28,7 @@ const PageLoader = () => (
 
 export const App: React.FC = () => {
   const surahs = surahsData as Surah[];
-  const { currentSurah, errorMessage, clearError, nextSurah, playSurah } = useAudio();
+  const { currentSurah, isPlaying, errorMessage, clearError, nextSurah, playSurah, openFullPlayer } = useAudio();
   const { settings, isStandalone, isInstallable, isIOS, promptInstall } = useSettings();
 
   const [currentTab, setCurrentTab] = useState<NavTab>('home');
@@ -69,6 +69,38 @@ export const App: React.FC = () => {
   useEffect(() => {
     currentTabRef.current = currentTab;
   }, [currentTab]);
+
+  // Dynamic SEO Metadata & Canonical sync per active Surah/view
+  useEffect(() => {
+    const baseUrl = 'https://mlquran.infivva.com';
+    const activeSurah = readerTarget?.surah || currentSurah;
+
+    const title = activeSurah
+      ? `${activeSurah.number}. ${activeSurah.malayalamName} (${activeSurah.englishName}) - ${activeSurah.malayalamMeaning} | ഖുർആൻ മലയാളം ഓഡിയോ`
+      : 'ഖുർആൻ മലയാളം ഓഡിയോ ആപ്പ് | Quran Malayalam Audio App - Listen & Read All 114 Surahs';
+
+    const description = activeSurah
+      ? `${activeSurah.malayalamName} (${activeSurah.englishName} - "${activeSurah.malayalamMeaning}") ${activeSurah.ayahCount} ആയത്തുകൾ ഓഡിയോ തിലാവത്തും മലയാളം പരിഭാഷയും. Listen and read Surah ${activeSurah.englishName} offline on mlquran.infivva.com.`
+      : 'വിശുദ്ധ ഖുർആൻ 114 സൂറത്തുകളുടെ സമ്പൂർണ്ണ ഓഡിയോ തിലാവത്തും മലയാളം പരിഭാഷയും. Audio-first offline Quran PWA Player & Reader. പരസ്യരഹിതം.';
+
+    const canonicalUrl = readerTarget?.surah
+      ? `${baseUrl}/?surah=${readerTarget.surah.id}`
+      : `${baseUrl}/`;
+
+    document.title = title;
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+  }, [readerTarget, currentSurah]);
 
   // Monitor active downloads count for badge
   useEffect(() => {
@@ -264,7 +296,12 @@ export const App: React.FC = () => {
               {currentTab === 'home' && (
                 <HomeView
                   surahs={surahs}
-                  onSelectSurah={(s) => handleOpenReader(s)}
+                  onSelectSurah={(s) => {
+                    if (currentSurah?.id !== s.id || !isPlaying) {
+                      playSurah(s);
+                    }
+                    openFullPlayer();
+                  }}
                   onOpenReader={handleOpenReader}
                   onNavigateTab={handleTabChange}
                 />
