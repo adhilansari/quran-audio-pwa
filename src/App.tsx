@@ -22,7 +22,7 @@ const SettingsView = lazy(() => import('@/views/SettingsView').then(m => ({ defa
 const PageLoader = () => (
   <div className="flex flex-col items-center justify-center min-h-[50vh] text-stone-500 animate-in fade-in duration-200">
     <div className="w-9 h-9 rounded-full border-3 border-emerald-700/30 border-t-amber-400 animate-spin mb-3 shadow-sm" />
-    <span className="text-xs font-semibold text-emerald-800 dark:text-amber-400">ലോഡിംഗ്...</span>
+    <span className="text-xs font-semibold text-emerald-800 dark:text-amber-400">Loading...</span>
   </div>
 );
 

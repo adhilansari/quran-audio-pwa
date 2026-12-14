@@ -75,8 +75,7 @@ export type ThemeMode =
   | 'dark'
   | 'sepia'
   | 'midnight'
-  | 'sapphire'
-  | 'glassDark';
+  | 'sapphire';
 export type UILanguage = 'ml' | 'en';
 export type RepeatMode = 'off' | 'surah' | 'all';
 

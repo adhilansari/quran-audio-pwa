@@ -84,12 +84,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
       icon: <span className="text-sm">🌌</span>
     },
     {
-      id: 'glassDark',
-      labelMl: 'ക്രിസ്റ്റൽ ഗ്ലാസ് (Glass)',
-      labelEn: 'Crystal Glass',
-      icon: <span className="text-sm">💎</span>
-    },
-    {
       id: 'system',
       labelMl: 'സിസ്റ്റം (ഓട്ടോ)',
       labelEn: 'System (Auto)',
@@ -168,8 +162,6 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 <span className="text-xs">🖤</span>
               ) : settings.theme === 'sapphire' ? (
                 <span className="text-xs">🌌</span>
-              ) : settings.theme === 'glassDark' ? (
-                <span className="text-xs">💎</span>
               ) : settings.theme === 'system' ? (
                 <span className="text-xs">⚙️</span>
               ) : (

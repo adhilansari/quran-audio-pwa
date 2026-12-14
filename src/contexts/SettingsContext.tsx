@@ -15,7 +15,7 @@ interface SettingsContextType {
 
 const defaultSettings: AppSettings = {
   theme: 'system',
-  language: 'ml',
+  language: 'en',
   arabicFontSize: 28,
   malayalamFontSize: 16,
   showArabic: true,
@@ -64,7 +64,6 @@ const translations: Record<UILanguage, Record<string, string>> = {
     themeSepia: "നൈറ്റ് ഐ (Night Eye)",
     themeMidnight: "മിഡ്നൈറ്റ് (AMOLED)",
     themeSapphire: "സഫയർ (Sapphire)",
-    themeGlassDark: "ക്രിസ്റ്റൽ ഗ്ലാസ് (Glass)",
     builtBy: "നിർമ്മാണം (Developed by)",
     supportProject: "സഹായിക്കുക (Support)",
     portfolio: "പോർട്ട്ഫോളിയോ",
@@ -132,7 +131,6 @@ const translations: Record<UILanguage, Record<string, string>> = {
     themeSepia: "Night Eye (Warm)",
     themeMidnight: "Midnight (AMOLED)",
     themeSapphire: "Sapphire Night",
-    themeGlassDark: "Crystal Glass",
     builtBy: "Built by",
     supportProject: "Buy Me a Coffee",
     portfolio: "Portfolio",
@@ -195,14 +193,20 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         loaded[k] = await getSetting(k, defaultSettings[k]);
       }
       // Safety check: if loaded theme was one of the removed themes, default to 'dark'
-      const validThemes: ThemeMode[] = ['system', 'light', 'dark', 'sepia', 'midnight', 'sapphire', 'glassDark'];
+      const validThemes: ThemeMode[] = ['system', 'light', 'dark', 'sepia', 'midnight', 'sapphire'];
       if (!validThemes.includes(loaded.theme)) {
         loaded.theme = 'dark';
+        saveSetting('theme', 'dark');
       }
       setSettings(loaded);
     }
     load();
   }, []);
+
+  // Sync HTML lang attribute
+  useEffect(() => {
+    document.documentElement.lang = settings.language || 'en';
+  }, [settings.language]);
 
   // Sync theme to DOM
   useEffect(() => {
@@ -217,7 +221,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     );
 
     let activeTheme = settings.theme;
-    const validThemes: ThemeMode[] = ['system', 'light', 'dark', 'sepia', 'midnight', 'sapphire', 'glassDark'];
+    const validThemes: ThemeMode[] = ['system', 'light', 'dark', 'sepia', 'midnight', 'sapphire'];
     if (!validThemes.includes(activeTheme)) {
       activeTheme = 'dark';
     }
@@ -226,7 +230,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       activeTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    const darkThemes = ['dark', 'midnight', 'sapphire', 'glassDark', 'sepia'];
+    const darkThemes = ['dark', 'midnight', 'sapphire', 'sepia'];
     if (darkThemes.includes(activeTheme)) {
       root.classList.add('dark', activeTheme);
     } else {
@@ -273,7 +277,7 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const t = (key: string): string => {
-    const lang = settings.language || 'ml';
+    const lang = settings.language || 'en';
     return translations[lang]?.[key] || translations['en']?.[key] || key;
   };
 

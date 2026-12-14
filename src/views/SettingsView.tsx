@@ -30,13 +30,12 @@ export const SettingsView: React.FC = () => {
     { id: 'dark', label: t('themeDark'), icon: <Moon className="w-3.5 h-3.5 text-emerald-400" /> },
     { id: 'sepia', label: t('themeSepia'), icon: <span className="text-xs">👁️</span> },
     { id: 'midnight', label: t('themeMidnight'), icon: <span className="text-xs">🖤</span> },
-    { id: 'sapphire', label: t('themeSapphire'), icon: <span className="text-xs">🌌</span> },
-    { id: 'glassDark', label: t('themeGlassDark'), icon: <span className="text-xs">💎</span> }
+    { id: 'sapphire', label: t('themeSapphire'), icon: <span className="text-xs">🌌</span> }
   ];
 
   const languages: { id: UILanguage; label: string }[] = [
-    { id: 'ml', label: 'മലയാളം (Malayalam)' },
-    { id: 'en', label: 'English' }
+    { id: 'en', label: 'English' },
+    { id: 'ml', label: 'മലയാളം (Malayalam)' }
   ];
 
   return (
