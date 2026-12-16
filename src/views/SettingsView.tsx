@@ -51,11 +51,10 @@ export const SettingsView: React.FC = () => {
             <button
               key={th.id}
               onClick={() => updateSetting('theme', th.id)}
-              className={`py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all ${
-                settings.theme === th.id
+              className={`py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all ${settings.theme === th.id
                   ? 'bg-emerald-800 text-amber-300 border-emerald-700 shadow-sm font-bold scale-[1.02]'
                   : 'bg-stone-50 dark:bg-emerald-950/40 border-stone-200 dark:border-emerald-900 text-stone-700 dark:text-stone-300 hover:bg-stone-100'
-              }`}
+                }`}
             >
               {th.icon}
               <span className="truncate">{th.label}</span>
@@ -75,11 +74,10 @@ export const SettingsView: React.FC = () => {
             <button
               key={lang.id}
               onClick={() => updateSetting('language', lang.id)}
-              className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
-                settings.language === lang.id
+              className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${settings.language === lang.id
                   ? 'bg-emerald-800 text-amber-300 border-emerald-700 shadow-sm font-bold'
                   : 'bg-stone-50 dark:bg-emerald-950/40 border-stone-200 dark:border-emerald-900 text-stone-700 dark:text-stone-300 hover:bg-stone-100'
-              }`}
+                }`}
             >
               {lang.label}
             </button>
@@ -100,10 +98,10 @@ export const SettingsView: React.FC = () => {
             <span>{t('arabicSize')}</span>
             <span className="font-bold text-emerald-700 dark:text-amber-400">
               {settings.arabicFontSize <= 24 ? (settings.language === 'ml' ? 'ചെറുത് (24px)' : 'Small (24px)') :
-               settings.arabicFontSize <= 28 ? (settings.language === 'ml' ? 'സാധാരണ (28px)' : 'Normal (28px)') :
-               settings.arabicFontSize <= 32 ? (settings.language === 'ml' ? 'ഇടത്തരം (32px)' : 'Medium (32px)') :
-               settings.arabicFontSize <= 36 ? (settings.language === 'ml' ? 'വലുത് (36px)' : 'Large (36px)') :
-               (settings.language === 'ml' ? 'കൂടുതൽ (42px)' : 'Huge (42px)')}
+                settings.arabicFontSize <= 28 ? (settings.language === 'ml' ? 'സാധാരണ (28px)' : 'Normal (28px)') :
+                  settings.arabicFontSize <= 32 ? (settings.language === 'ml' ? 'ഇടത്തരം (32px)' : 'Medium (32px)') :
+                    settings.arabicFontSize <= 36 ? (settings.language === 'ml' ? 'വലുത് (36px)' : 'Large (36px)') :
+                      (settings.language === 'ml' ? 'കൂടുതൽ (42px)' : 'Huge (42px)')}
             </span>
           </div>
           <div className="grid grid-cols-5 gap-1 sm:gap-1.5 w-full bg-stone-100/70 dark:bg-emerald-950/30 p-1 rounded-2xl border border-stone-200/60 dark:border-emerald-900/60">
@@ -120,11 +118,10 @@ export const SettingsView: React.FC = () => {
                   if ('vibrate' in navigator) navigator.vibrate(8);
                   updateSetting('arabicFontSize', opt.size);
                 }}
-                className={`min-w-0 w-full py-2 px-0.5 rounded-xl text-center text-[10.5px] sm:text-xs font-bold truncate transition-all border ${
-                  settings.arabicFontSize === opt.size
+                className={`min-w-0 w-full py-2 px-0.5 rounded-xl text-center text-[10.5px] sm:text-xs font-bold truncate transition-all border ${settings.arabicFontSize === opt.size
                     ? 'bg-emerald-800 text-amber-300 border-emerald-700 shadow-sm'
                     : 'bg-white dark:bg-emerald-950/50 border-stone-200/80 dark:border-emerald-900/80 text-stone-700 dark:text-stone-300 hover:bg-stone-50'
-                }`}
+                  }`}
                 title={settings.language === 'ml' ? opt.labelMl : opt.labelEn}
               >
                 {settings.language === 'ml' ? opt.labelMl : opt.labelEn}
@@ -139,10 +136,10 @@ export const SettingsView: React.FC = () => {
             <span>{t('malayalamSize')}</span>
             <span className="font-bold text-emerald-700 dark:text-amber-400">
               {settings.malayalamFontSize <= 14 ? (settings.language === 'ml' ? 'ചെറുത് (14px)' : 'Small (14px)') :
-               settings.malayalamFontSize <= 16 ? (settings.language === 'ml' ? 'സാധാരണ (16px)' : 'Normal (16px)') :
-               settings.malayalamFontSize <= 18 ? (settings.language === 'ml' ? 'ഇടത്തരം (18px)' : 'Medium (18px)') :
-               settings.malayalamFontSize <= 20 ? (settings.language === 'ml' ? 'വലുത് (20px)' : 'Large (20px)') :
-               (settings.language === 'ml' ? 'കൂടുതൽ (22px)' : 'Huge (22px)')}
+                settings.malayalamFontSize <= 16 ? (settings.language === 'ml' ? 'സാധാരണ (16px)' : 'Normal (16px)') :
+                  settings.malayalamFontSize <= 18 ? (settings.language === 'ml' ? 'ഇടത്തരം (18px)' : 'Medium (18px)') :
+                    settings.malayalamFontSize <= 20 ? (settings.language === 'ml' ? 'വലുത് (20px)' : 'Large (20px)') :
+                      (settings.language === 'ml' ? 'കൂടുതൽ (22px)' : 'Huge (22px)')}
             </span>
           </div>
           <div className="grid grid-cols-5 gap-1 sm:gap-1.5 w-full bg-stone-100/70 dark:bg-emerald-950/30 p-1 rounded-2xl border border-stone-200/60 dark:border-emerald-900/60">
@@ -159,11 +156,10 @@ export const SettingsView: React.FC = () => {
                   if ('vibrate' in navigator) navigator.vibrate(8);
                   updateSetting('malayalamFontSize', opt.size);
                 }}
-                className={`min-w-0 w-full py-2 px-0.5 rounded-xl text-center text-[10.5px] sm:text-xs font-bold truncate transition-all border ${
-                  settings.malayalamFontSize === opt.size
+                className={`min-w-0 w-full py-2 px-0.5 rounded-xl text-center text-[10.5px] sm:text-xs font-bold truncate transition-all border ${settings.malayalamFontSize === opt.size
                     ? 'bg-emerald-800 text-amber-300 border-emerald-700 shadow-sm'
                     : 'bg-white dark:bg-emerald-950/50 border-stone-200/80 dark:border-emerald-900/80 text-stone-700 dark:text-stone-300 hover:bg-stone-50'
-                }`}
+                  }`}
                 title={settings.language === 'ml' ? opt.labelMl : opt.labelEn}
               >
                 {settings.language === 'ml' ? opt.labelMl : opt.labelEn}
@@ -228,8 +224,8 @@ export const SettingsView: React.FC = () => {
                 {settings.language === 'ml' ? 'iPhone-ൽ നേറ്റീവ് ആപ്പായി മാറ്റാം' : 'Install on iPhone (Native Mode)'}
               </h3>
               <p className="text-[11px] text-stone-300">
-                {settings.language === 'ml' 
-                  ? 'താഴത്തെ വെബ്‌സൈറ്റ് ബാർ ഒഴിവാക്കി ഫുൾസ്ക്രീൻ ആപ്പാക്കാൻ:' 
+                {settings.language === 'ml'
+                  ? 'താഴത്തെ വെബ്‌സൈറ്റ് ബാർ ഒഴിവാക്കി ഫുൾസ്ക്രീൻ ആപ്പാക്കാൻ:'
                   : 'To hide the Safari bottom bar & enjoy full-screen:'}
               </p>
             </div>
@@ -273,14 +269,6 @@ export const SettingsView: React.FC = () => {
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 flex items-center justify-center text-white shadow-sm">
               <Heart className="w-4 h-4 fill-white text-white" />
-            </div>
-            <div>
-              <div className="text-[11px] font-medium text-stone-500 dark:text-stone-400">
-                Built with ❤️ by
-              </div>
-              <div className="text-sm font-bold text-stone-900 dark:text-amber-300">
-                {APP_CONFIG.credits.developer}
-              </div>
             </div>
           </div>
           <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
