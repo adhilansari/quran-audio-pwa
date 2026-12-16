@@ -14,7 +14,7 @@ interface SettingsContextType {
 }
 
 const defaultSettings: AppSettings = {
-  theme: 'system',
+  theme: 'light',
   language: 'en',
   arabicFontSize: 28,
   malayalamFontSize: 16,
